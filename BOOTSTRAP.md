@@ -25,7 +25,11 @@ powershell -ExecutionPolicy Bypass -File .\scripts\bootstrap-windows.ps1
    - `%USERPROFILE%\.agents\skills` *(Universal standard: Antigravity, OpenCode, Codex, Cursor)*
    - `%USERPROFILE%\.gemini\config\skills` *(Antigravity primary global path)*
    - `%USERPROFILE%\.claude\skills` *(Claude Code)*
-2. Compiles `mcp/registry.json` (wrapping `npx` with `cmd /c npx` on Windows) into:
+2. Creates directory junctions (`mklink /J`) from `<repo>\agents` to:
+   - `%USERPROFILE%\.gemini\config\agents` *(Antigravity App & CLI)*
+   - `%USERPROFILE%\.claude\agents` *(Claude Code)*
+   - `%USERPROFILE%\.config\opencode\agent` *(OpenCode)*
+3. Compiles `mcp/registry.json` (wrapping `npx` with `cmd /c npx` on Windows) into:
    - `%USERPROFILE%\.gemini\config\mcp_config.json` *(Antigravity — `serverUrl`, `"disabled": true`)*
    - `%USERPROFILE%\.claude.json` *(Claude Code — `url`)*
    - `%USERPROFILE%\.config\opencode\opencode.json` *(OpenCode)*
@@ -37,7 +41,7 @@ chmod +x ./scripts/bootstrap-unix.sh
 ./scripts/bootstrap-unix.sh
 ```
 
-1. Creates symlinks (`ln -sfn`) from `<repo>/skills` to `$HOME/.agents/skills`, `$HOME/.gemini/config/skills`, `$HOME/.claude/skills`, and `$HOME/.config/opencode/skills`.
+1. Creates symlinks (`ln -sfn`) from `<repo>/skills` to `$HOME/.agents/skills`, `$HOME/.gemini/config/skills`, `$HOME/.claude/skills`, and `$HOME/.config/opencode/skills`, and from `<repo>/agents` to `$HOME/.gemini/config/agents`, `$HOME/.claude/agents`, and `$HOME/.config/opencode/agent`.
 2. Compiles `mcp/registry.json` into Antigravity, Claude Code, and OpenCode configs.
 
 ## Step 4: Optional Video Frame OCR Setup (On New Machines)

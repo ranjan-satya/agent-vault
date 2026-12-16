@@ -1,17 +1,22 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Idempotently links agent-vault/skills and compiles mcp/registry.json into
-# Antigravity, Claude Code, and OpenCode configs on Linux, WSL2, and macOS.
+# Idempotently links agent-vault/skills + agents and compiles mcp/registry.json
+# into Antigravity, Claude Code, and OpenCode configs on Linux, WSL2, and macOS.
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 SOURCE_SKILLS="$REPO_DIR/skills"
+SOURCE_AGENTS="$REPO_DIR/agents"
 REGISTRY_PATH="$REPO_DIR/mcp/registry.json"
 ENV_FILE="$REPO_DIR/.env"
 
 if [ ! -d "$SOURCE_SKILLS" ]; then
   echo "Error: Source skills directory not found: $SOURCE_SKILLS" >&2
+  exit 1
+fi
+if [ ! -d "$SOURCE_AGENTS" ]; then
+  echo "Error: Source agents directory not found: $SOURCE_AGENTS" >&2
   exit 1
 fi
 if [ ! -f "$REGISTRY_PATH" ]; then
@@ -27,55 +32,79 @@ fi
 
 TIMESTAMP="$(date +%Y%m%d-%H%M%S)"
 
-TARGETS=(
-  "Universal (.agents)|$HOME/.agents/skills"
-  "Antigravity (.gemini)|$HOME/.gemini/config/skills"
-  "Claude Code (.claude)|$HOME/.claude/skills"
-  "OpenCode (.config/opencode)|$HOME/.config/opencode/skills"
-)
+link_targets() {
+  local source_dir="$1"
+  shift
+  for entry in "$@"; do
+    local label="${entry%%|*}"
+    local target="${entry#*|}"
+    local parent
+    parent="$(dirname "$target")"
+    local backup_note="-"
+    local status=""
+
+    mkdir -p "$parent"
+
+    if [ -L "$target" ]; then
+      local current
+      current="$(readlink "$target" || true)"
+      if [ "$current" = "$source_dir" ]; then
+        status="OK (Already Linked)"
+      else
+        ln -sfn "$source_dir" "$target"
+        status="RELINKED"
+      fi
+    elif [ -e "$target" ]; then
+      local backup_path="${target}.backup.${TIMESTAMP}"
+      mv "$target" "$backup_path"
+      backup_note="$backup_path"
+      ln -sfn "$source_dir" "$target"
+      status="BACKED_UP_AND_LINKED"
+    else
+      ln -sfn "$source_dir" "$target"
+      status="LINKED"
+    fi
+
+    local resolved
+    resolved="$(readlink "$target" || echo "ERROR")"
+    printf "%-28s | %-20s | %s -> %s (backup: %s)\n" "$label" "$status" "$target" "$resolved" "$backup_note"
+  done
+}
 
 echo ""
 echo "=== Agent Vault Unix Bootstrap: Skills ($OS_NAME, WSL=$IS_WSL) ==="
 echo "Source: $SOURCE_SKILLS"
 echo ""
 
-for entry in "${TARGETS[@]}"; do
-  label="${entry%%|*}"
-  target="${entry#*|}"
-  parent="$(dirname "$target")"
-  backup_note="-"
-  status=""
-
-  mkdir -p "$parent"
-
-  if [ -L "$target" ]; then
-    current="$(readlink "$target" || true)"
-    if [ "$current" = "$SOURCE_SKILLS" ]; then
-      status="OK (Already Linked)"
-    else
-      ln -sfn "$SOURCE_SKILLS" "$target"
-      status="RELINKED"
-    fi
-  elif [ -e "$target" ]; then
-    backup_path="${target}.backup.${TIMESTAMP}"
-    mv "$target" "$backup_path"
-    backup_note="$backup_path"
-    ln -sfn "$SOURCE_SKILLS" "$target"
-    status="BACKED_UP_AND_LINKED"
-  else
-    ln -sfn "$SOURCE_SKILLS" "$target"
-    status="LINKED"
-  fi
-
-  resolved="$(readlink "$target" || echo "ERROR")"
-  printf "%-28s | %-20s | %s -> %s (backup: %s)\n" "$label" "$status" "$target" "$resolved" "$backup_note"
-done
+link_targets "$SOURCE_SKILLS" \
+  "Universal (.agents)|$HOME/.agents/skills" \
+  "Antigravity (.gemini)|$HOME/.gemini/config/skills" \
+  "Claude Code (.claude)|$HOME/.claude/skills" \
+  "OpenCode (.config/opencode)|$HOME/.config/opencode/skills"
 
 echo ""
 echo "=== Discovered Global Skills ==="
 for skill_dir in "$SOURCE_SKILLS"/*/; do
   if [ -f "${skill_dir}SKILL.md" ]; then
     echo " - $(basename "$skill_dir")"
+  fi
+done
+
+echo ""
+echo "=== Agent Vault Unix Bootstrap: Subagents ==="
+echo "Source: $SOURCE_AGENTS"
+echo ""
+
+link_targets "$SOURCE_AGENTS" \
+  "Antigravity (.gemini)|$HOME/.gemini/config/agents" \
+  "Claude Code (.claude)|$HOME/.claude/agents" \
+  "OpenCode (.config/opencode)|$HOME/.config/opencode/agent"
+
+echo ""
+echo "=== Discovered Global Subagents ==="
+for agent_file in "$SOURCE_AGENTS"/*.md; do
+  if [ -f "$agent_file" ]; then
+    echo " - @$(basename "$agent_file" .md)"
   fi
 done
 

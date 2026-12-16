@@ -8,6 +8,7 @@
 `agent-vault` is an agent-agnostic, domain-isolated skill & MCP library using the cross-tool `skills/<skill-name>/SKILL.md` standard.
 
 - `skills/` — Authoritative source for all skills (linked globally across agent clients via OS junctions/symlinks).
+- `agents/` — Authoritative source for read-only custom subagents (`@design-critic`, `@architecture-auditor`, `@first-principles-mentor`) linked across Antigravity, Claude Code, and OpenCode.
 - `mcp/registry.json` — Canonical cross-agent MCP server registry using `${ENV_VAR}` placeholders (never commit secrets; store local keys in gitignored `.env`).
 - `INBOX.md` & `inbox-media/` — Staging queue for raw YouTube links, Instagram Reel notes/screenshots, GitHub skill repos, and component snippets.
 - `scripts/` — Idempotent OS bootstrap scripts (`bootstrap-windows.ps1`, `bootstrap-unix.sh`) linking `skills/` and compiling `mcp/registry.json` into Antigravity, Claude Code, and OpenCode.

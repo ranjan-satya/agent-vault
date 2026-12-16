@@ -1,7 +1,7 @@
 <#
 .SYNOPSIS
-  Idempotently links agent-vault skills and compiles mcp/registry.json into
-  Antigravity, Claude Code, and OpenCode configs on Windows.
+  Idempotently links agent-vault skills + agents and compiles mcp/registry.json
+  into Antigravity, Claude Code, and OpenCode configs on Windows.
 #>
 
 [CmdletBinding()]
@@ -9,81 +9,102 @@ param()
 
 $ErrorActionPreference = "Stop"
 
-$RepoRoot = Split-Path -Parent $PSScriptRoot
+$RepoRoot     = Split-Path -Parent $PSScriptRoot
 $SourceSkills = [IO.Path]::GetFullPath((Join-Path $RepoRoot "skills")).TrimEnd('\')
+$SourceAgents = [IO.Path]::GetFullPath((Join-Path $RepoRoot "agents")).TrimEnd('\')
 $RegistryPath = Join-Path $RepoRoot "mcp\registry.json"
-$EnvFilePath = Join-Path $RepoRoot ".env"
+$EnvFilePath  = Join-Path $RepoRoot ".env"
 
 if (-not (Test-Path -LiteralPath $SourceSkills -PathType Container)) {
     throw "Source skills directory not found: $SourceSkills"
+}
+if (-not (Test-Path -LiteralPath $SourceAgents -PathType Container)) {
+    throw "Source agents directory not found: $SourceAgents"
 }
 if (-not (Test-Path -LiteralPath $RegistryPath -PathType Leaf)) {
     throw "MCP registry not found: $RegistryPath"
 }
 
-# 1. Link Global Skill Directories (Junctions)
+$Timestamp = Get-Date -Format "yyyyMMdd-HHmmss"
+
+function Sync-DirectoryJunction {
+    param(
+        [string]$SourceDir,
+        [array]$Targets
+    )
+
+    $results = @()
+    foreach ($entry in $Targets) {
+        $label      = $entry.Name
+        $target     = [IO.Path]::GetFullPath($entry.Path).TrimEnd('\')
+        $parent     = Split-Path -Parent $target
+        $backupNote = "-"
+        $status     = ""
+
+        if (-not (Test-Path -LiteralPath $parent)) {
+            New-Item -ItemType Directory -Path $parent -Force | Out-Null
+        }
+
+        if (Test-Path -LiteralPath $target) {
+            $item = Get-Item -LiteralPath $target -Force
+            $isReparse = ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0
+
+            if ($isReparse) {
+                $rawTarget = ($item.Target | Select-Object -First 1)
+                $resolved = if ($rawTarget) {
+                    [IO.Path]::GetFullPath(($rawTarget -replace '^\\\?\\', '')).TrimEnd('\')
+                } else { "" }
+
+                if ($resolved -ieq $SourceDir) {
+                    $status = "OK (Already Linked)"
+                } else {
+                    if ($item.PSIsContainer) { cmd /c rmdir "$target" | Out-Null }
+                    else { Remove-Item -LiteralPath $target -Force }
+                    cmd /c mklink /J "$target" "$SourceDir" | Out-Null
+                    if ($LASTEXITCODE -ne 0) { throw "Failed to create junction at $target" }
+                    $status = "RELINKED"
+                }
+            } else {
+                $backupPath = "$target.backup.$Timestamp"
+                Move-Item -LiteralPath $target -Destination $backupPath -Force
+                $backupNote = $backupPath
+                cmd /c mklink /J "$target" "$SourceDir" | Out-Null
+                if ($LASTEXITCODE -ne 0) { throw "Failed to create junction at $target" }
+                $status = "BACKED_UP_AND_LINKED"
+            }
+        } else {
+            cmd /c mklink /J "$target" "$SourceDir" | Out-Null
+            if ($LASTEXITCODE -ne 0) { throw "Failed to create junction at $target" }
+            $status = "LINKED"
+        }
+
+        $verifyItem = Get-Item -LiteralPath $target -Force
+        $results += [PSCustomObject]@{
+            Client = $label
+            Status = $status
+            Path   = $target
+            Target = ($verifyItem.Target | Select-Object -First 1)
+            Backup = $backupNote
+        }
+    }
+    return $results
+}
+
+# 1. Link Global Skill & Agent Directories (Junctions)
 $SkillTargets = @(
     @{ Name = "Universal (.agents)";   Path = (Join-Path $env:USERPROFILE ".agents\skills") },
     @{ Name = "Antigravity (.gemini)"; Path = (Join-Path $env:USERPROFILE ".gemini\config\skills") },
     @{ Name = "Claude Code (.claude)"; Path = (Join-Path $env:USERPROFILE ".claude\skills") }
 )
 
-$Timestamp = Get-Date -Format "yyyyMMdd-HHmmss"
-$SkillResults = @()
+$AgentTargets = @(
+    @{ Name = "Antigravity (.gemini)"; Path = (Join-Path $env:USERPROFILE ".gemini\config\agents") },
+    @{ Name = "Claude Code (.claude)"; Path = (Join-Path $env:USERPROFILE ".claude\agents") },
+    @{ Name = "OpenCode (.config)";    Path = (Join-Path $env:USERPROFILE ".config\opencode\agent") }
+)
 
-foreach ($entry in $SkillTargets) {
-    $label = $entry.Name
-    $target = [IO.Path]::GetFullPath($entry.Path).TrimEnd('\')
-    $parent = Split-Path -Parent $target
-    $backupNote = "-"
-    $status = ""
-
-    if (-not (Test-Path -LiteralPath $parent)) {
-        New-Item -ItemType Directory -Path $parent -Force | Out-Null
-    }
-
-    if (Test-Path -LiteralPath $target) {
-        $item = Get-Item -LiteralPath $target -Force
-        $isReparse = ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0
-
-        if ($isReparse) {
-            $rawTarget = ($item.Target | Select-Object -First 1)
-            $resolved = if ($rawTarget) {
-                [IO.Path]::GetFullPath(($rawTarget -replace '^\\\?\\', '')).TrimEnd('\')
-            } else { "" }
-
-            if ($resolved -ieq $SourceSkills) {
-                $status = "OK (Already Linked)"
-            } else {
-                if ($item.PSIsContainer) { cmd /c rmdir "$target" | Out-Null }
-                else { Remove-Item -LiteralPath $target -Force }
-                cmd /c mklink /J "$target" "$SourceSkills" | Out-Null
-                if ($LASTEXITCODE -ne 0) { throw "Failed to create junction at $target" }
-                $status = "RELINKED"
-            }
-        } else {
-            $backupPath = "$target.backup.$Timestamp"
-            Move-Item -LiteralPath $target -Destination $backupPath -Force
-            $backupNote = $backupPath
-            cmd /c mklink /J "$target" "$SourceSkills" | Out-Null
-            if ($LASTEXITCODE -ne 0) { throw "Failed to create junction at $target" }
-            $status = "BACKED_UP_AND_LINKED"
-        }
-    } else {
-        cmd /c mklink /J "$target" "$SourceSkills" | Out-Null
-        if ($LASTEXITCODE -ne 0) { throw "Failed to create junction at $target" }
-        $status = "LINKED"
-    }
-
-    $verifyItem = Get-Item -LiteralPath $target -Force
-    $SkillResults += [PSCustomObject]@{
-        Client = $label
-        Status = $status
-        Path   = $target
-        Target = ($verifyItem.Target | Select-Object -First 1)
-        Backup = $backupNote
-    }
-}
+$SkillResults = Sync-DirectoryJunction -SourceDir $SourceSkills -Targets $SkillTargets
+$AgentResults = Sync-DirectoryJunction -SourceDir $SourceAgents -Targets $AgentTargets
 
 # 2. Load Environment Variables (OS env takes precedence, fallback to local .env)
 $EnvMap = @{}
@@ -116,15 +137,6 @@ function Resolve-Placeholders {
     })
 }
 
-function Read-JsonHashtable {
-    param([string]$FilePath)
-    if (-not (Test-Path -LiteralPath $FilePath -PathType Leaf)) { return @{} }
-    $raw = [IO.File]::ReadAllText($FilePath, [Text.UTF8Encoding]::new($false)).Trim()
-    if ([string]::IsNullOrWhiteSpace($raw)) { return @{} }
-    $parsed = $raw | ConvertFrom-Json
-    return (Convert-ToHashtable $parsed)
-}
-
 function Convert-ToHashtable {
     param($Obj)
     if ($null -eq $Obj) { return $null }
@@ -144,6 +156,14 @@ function Convert-ToHashtable {
         return ,$arr
     }
     return $Obj
+}
+
+function Read-JsonHashtable {
+    param([string]$FilePath)
+    if (-not (Test-Path -LiteralPath $FilePath -PathType Leaf)) { return @{} }
+    $raw = [IO.File]::ReadAllText($FilePath, [Text.UTF8Encoding]::new($false)).Trim()
+    if ([string]::IsNullOrWhiteSpace($raw)) { return @{} }
+    return (Convert-ToHashtable ($raw | ConvertFrom-Json))
 }
 
 function Write-JsonUtf8NoBom {
@@ -199,13 +219,11 @@ foreach ($name in $RegistryServers.Keys) {
             }
         }
 
-        # Antigravity entry (serverUrl)
         $agEntry = [ordered]@{ "serverUrl" = $url }
         if ($headers.Count -gt 0) { $agEntry["headers"] = $headers }
         if (-not $enabled) { $agEntry["disabled"] = $true }
         $AntigravityCfg["mcpServers"][$name] = $agEntry
 
-        # Claude Code entry (url) - only include enabled servers to avoid runtime auth errors
         if ($enabled -and $missing.Count -eq 0) {
             $ccEntry = [ordered]@{ "type" = "http"; "url" = $url }
             if ($headers.Count -gt 0) { $ccEntry["headers"] = $headers }
@@ -214,7 +232,6 @@ foreach ($name in $RegistryServers.Keys) {
             $ClaudeCfg["mcpServers"].Remove($name)
         }
 
-        # OpenCode entry (remote)
         $ocEntry = [ordered]@{ "type" = "remote"; "url" = $url; "enabled" = ($enabled -and $missing.Count -eq 0) }
         if ($headers.Count -gt 0) { $ocEntry["headers"] = $headers }
         $OpenCodeCfg["mcp"][$name] = $ocEntry
@@ -228,7 +245,6 @@ foreach ($name in $RegistryServers.Keys) {
             }
         }
 
-        # Wrap npx with cmd /c on Windows so GUI/spawn never hits ENOENT
         if ($rawCmd -ieq "npx") {
             $winCmd = "cmd"
             $winArgs = @("/c", "npx") + $rawArgs
@@ -244,13 +260,11 @@ foreach ($name in $RegistryServers.Keys) {
             }
         }
 
-        # Antigravity entry
         $agEntry = [ordered]@{ "command" = $winCmd; "args" = $winArgs }
         if ($envBlock.Count -gt 0) { $agEntry["env"] = $envBlock }
         if (-not $enabled) { $agEntry["disabled"] = $true }
         $AntigravityCfg["mcpServers"][$name] = $agEntry
 
-        # Claude Code entry
         if ($enabled -and $missing.Count -eq 0) {
             $ccEntry = [ordered]@{ "type" = "stdio"; "command" = $winCmd; "args" = $winArgs }
             if ($envBlock.Count -gt 0) { $ccEntry["env"] = $envBlock }
@@ -259,7 +273,6 @@ foreach ($name in $RegistryServers.Keys) {
             $ClaudeCfg["mcpServers"].Remove($name)
         }
 
-        # OpenCode entry (local)
         $ocEntry = [ordered]@{ "type" = "local"; "command" = @($winCmd) + $winArgs; "enabled" = ($enabled -and $missing.Count -eq 0) }
         if ($envBlock.Count -gt 0) { $ocEntry["environment"] = $envBlock }
         $OpenCodeCfg["mcp"][$name] = $ocEntry
@@ -286,6 +299,16 @@ Write-Host "=== Discovered Global Skills ===" -ForegroundColor Cyan
 Get-ChildItem -LiteralPath $SourceSkills -Directory | Where-Object {
     Test-Path -LiteralPath (Join-Path $_.FullName "SKILL.md")
 } | ForEach-Object { Write-Host " - $($_.Name)" }
+
+Write-Host ""
+Write-Host "=== Agent Vault Windows Bootstrap: Subagents ===" -ForegroundColor Cyan
+Write-Host "Source: $SourceAgents"
+$AgentResults | Format-Table -AutoSize
+
+Write-Host "=== Discovered Global Subagents ===" -ForegroundColor Cyan
+Get-ChildItem -LiteralPath $SourceAgents -Filter "*.md" -File | Sort-Object Name | ForEach-Object {
+    Write-Host " - @$($_.BaseName)"
+}
 
 Write-Host ""
 Write-Host "=== Agent Vault Windows Bootstrap: MCP Servers ===" -ForegroundColor Cyan

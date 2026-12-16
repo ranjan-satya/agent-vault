@@ -13,6 +13,10 @@ agent-vault/
 ├── inbox-media/                # Screenshots / video drops for INBOX triage
 ├── mcp/
 │   └── registry.json           # Canonical cross-agent MCP registry (${ENV_VAR} safe)
+├── agents/                     # Read-only custom subagents (linked globally)
+│   ├── design-critic.md        # @design-critic (UI/UX & baseline critique)
+│   ├── architecture-auditor.md # @architecture-auditor (state, coupling, bloat audit)
+│   └── first-principles-mentor.md # @first-principles-mentor (deep runtime explanations)
 ├── scripts/
 │   ├── bootstrap-windows.ps1   # Windows junctions + Antigravity/Claude/OpenCode MCP sync
 │   └── bootstrap-unix.sh       # Linux/WSL2/macOS symlinks + MCP sync
@@ -66,3 +70,11 @@ Both scripts idempotently link `skills/` and merge `mcp/registry.json` (with `.e
 - **Dense Functional App:** *"Build this ledger view using `ui-utilitarian-app` (`flavor-swiss-tabular`)."*
 - **3D / NLE Work (On-Demand References):** *"Create a Blender product studio rig using `media-video-motion` (`blender-scene-workflow.md`)"* or *"Prep a Premiere timeline edit via `media-video-motion`."*
 - **Multi-Option Comparison (1-to-1 Variant Mapping):** *"Give me two distinct landing page concepts using `ui-editorial-web`: Option A using `flavor-editorial-journal`, Option B using `flavor-bento-saas`."*
+
+## (e) Read-Only Custom Subagents (`agents/`)
+
+All three agents are strictly **read-only** (`subagent: true`, `mainAgent: true`) and never modify workspace files:
+
+- **`@design-critic`:** Audits layouts, typography hierarchy, token consistency, and visual clutter against `ui-editorial-web` or `ui-utilitarian-app` baseline rules (plus Figma/Playwright inspection if active).
+- **`@architecture-auditor`:** Reviews code structure, state determinism, silent fallbacks, edge cases, and dependency bloat like a senior systems engineer.
+- **`@first-principles-mentor`:** Explains runtime mechanics, data flow, and architectural trade-offs for generated code or frameworks from first principles.
