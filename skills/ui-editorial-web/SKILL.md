@@ -36,6 +36,7 @@ Read technical references **ONLY** when the sub-task requires them:
 | Sub-Task | Reference File | Load Condition |
 | :--- | :--- | :--- |
 | Baseline hygiene, contrast, CLS & typography floor | [anti-slop-baseline.md](./references/anti-slop-baseline.md) | **Always** load for any editorial web task |
+| Easing curves, spring physics, durations & perf cheatsheet | [motion-craft.md](./references/motion-craft.md) | Task includes UI micro-interactions, popovers, drawers, or transitions |
 | Smooth scroll, Motion integration, reveal curves | [lenis-motion.md](./references/lenis-motion.md) | Task uses Lenis, Motion/Framer Motion, or scroll reveals |
 | Interactive diagrams, animated paths, schematics | [interactive-svg.md](./references/interactive-svg.md) | Task includes interactive or animated SVG diagrams |
 | Reusable hero, bento, card, or nav snippets | [curated-components.md](./references/curated-components.md) | Task needs or saves a 21st.dev / Reel component snippet |

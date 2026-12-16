@@ -63,7 +63,16 @@ def parse_subtitle_file(sub_path: Path) -> str:
 def fetch_tier1_metadata_and_captions(url: str, tmp_dir: Path) -> dict:
     import yt_dlp
 
-    ydl_opts = {
+    meta_opts = {
+        "skip_download": True,
+        "quiet": True,
+        "no_warnings": True,
+        "noplaylist": True,
+    }
+    with yt_dlp.YoutubeDL(meta_opts) as ydl:
+        info = ydl.extract_info(url, download=False) or {}
+
+    sub_opts = {
         "skip_download": True,
         "writesubtitles": True,
         "writeautomaticsub": True,
@@ -72,10 +81,16 @@ def fetch_tier1_metadata_and_captions(url: str, tmp_dir: Path) -> dict:
         "outtmpl": str(tmp_dir / "meta.%(ext)s"),
         "quiet": True,
         "no_warnings": True,
+        "ignoreerrors": True,
         "noplaylist": True,
     }
-    with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-        info = ydl.extract_info(url, download=True) or {}
+    try:
+        with yt_dlp.YoutubeDL(sub_opts) as ydl:
+            ydl.extract_info(url, download=True)
+    except Exception:
+        # Subtitle endpoints (e.g., YouTube timedtext HTTP 429) can fail;
+        # fall through cleanly to Tier 2 (Whisper) + Tier 3 (OCR).
+        pass
 
     description = info.get("description") or ""
     sub_files = sorted(

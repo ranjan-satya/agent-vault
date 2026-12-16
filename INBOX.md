@@ -21,3 +21,13 @@ When ready, open **any** AI agent (Antigravity, Claude Code, OpenCode, Codex, Cu
 ### Processed Archive
 
 <!-- vault-manager moves triaged entries here with date, classification (Rule A), and destination path. -->
+
+- **[2026-12-16] Saptarshi Prakash — *The ONLY Claude Skills You'll EVER Need*** (`https://www.youtube.com/watch?v=H0358CPqRHU`)
+  - **#1 `emilkowalski/skills` (Merged partial):** Easing curves, frequency matrix, springs, and perf/CLS rules → `skills/ui-editorial-web/references/motion-craft.md` + `agents/design-critic.md`.
+  - **#2 `codeswithroh/tastemaker` (Merged partial, Rule A):** Continuous pairwise contrast contract → `ui-editorial-web` & `ui-utilitarian-app` `references/anti-slop-baseline.md`; skipped 66 KB raw skill.
+  - **#3 `anthropics/skills/canvas-design` (Added):** Two-step art-direction workflow → `skills/brand-marketing-assets/references/canvas-design.md`.
+  - **#4 `anthropics/skills/theme-factory` (Merged partial):** 10 curated hex/font palettes → `skills/brand-marketing-assets/references/theme-palettes.md`.
+  - **#5 `anthropics/skills/frontend-design` (Skipped):** Redundant with `ui-editorial-web` + `ui-utilitarian-app` baseline & One-Flavor Isolation.
+  - **#6 `ui.shadcn.com/docs/skills` (Merged partial):** Added `components.json` awareness note → `skills/mcp-ops/SKILL.md`.
+  - **#7 `jakubkrehel/skills` (Merged partial, Rule A):** Concentric radii, optical alignment, OKLCH token/contrast rules, `min-width: 0` / `flex-shrink: 0`, and hit-area/a11y rules → both `anti-slop-baseline.md` files + `agents/design-critic.md`.
+  - **#8 `Owl-Listener/designer-skills` (Skipped):** Heavy UX-research/process bundle (91 skills) outside solo-builder workflow.

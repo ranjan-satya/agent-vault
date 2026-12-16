@@ -46,4 +46,5 @@ Add these namespaces to the target project's `components.json`:
 
 Then ask the `shadcn` MCP tools for components by namespace, e.g.:
 - `@aceternity/bento-grid`, `@magicui/blur-fade`, `@magicui/shimmer-button`
+- **Project Awareness (`components.json`):** Always inspect `components.json` (`style`, `tailwind.config`/version, `rsc`, `iconLibrary`, `aliases`, `registries`) before generating or installing blocks (`npx shadcn@latest add <item>`), so generated code matches the repo's exact Tailwind/Radix/icon setup.
 - **Guardrail:** Always filter fetched components through the active UI domain skill (`ui-editorial-web` or `ui-utilitarian-app`) and its **One-Flavor Isolation** + `anti-slop-baseline.md` rules before shipping.

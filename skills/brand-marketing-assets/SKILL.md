@@ -26,6 +26,8 @@ Read files in `references/` **ONLY** when the current sub-task matches the condi
 | Sub-Task | Reference File | Load Condition |
 | :--- | :--- | :--- |
 | Grid proportions, type scale, OG safe zones, export specs | [visual-hierarchy.md](./references/visual-hierarchy.md) | Designing any poster, OG card, social banner, or typographic campaign layout |
+| Two-step art-direction philosophy & `.png`/`.pdf` craft | [canvas-design.md](./references/canvas-design.md) | Creating original art-directed posters, visual philosophies, or `.png`/`.pdf` graphics |
+| Curated hex palettes & font pairings | [theme-palettes.md](./references/theme-palettes.md) | Choosing ready-made color/font themes for posters, decks, or campaign cards |
 
 ## Execution Workflow
 
