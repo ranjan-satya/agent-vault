@@ -5,13 +5,24 @@ desktop.ini
 *.swp
 *.swo
 
+# Secrets & local environment overrides (never commit!)
+.env
+.env.*
+!.env.example
+
+# Python virtualenvs & caches (video OCR pipeline)
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
 # Local scratch & temporary exports
 *.tmp
 *.bak
-.env
-.env.local
 
-# Optional heavy raw media drops (uncomment if storing large local videos)
-# inbox-media/*.mp4
-# inbox-media/*.mov
-# inbox-media/*.mkv
+# Heavy downloaded video files (screenshots stay tracked)
+inbox-media/*.mp4
+inbox-media/*.mov
+inbox-media/*.mkv
+inbox-media/*.webm

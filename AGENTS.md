@@ -1,15 +1,16 @@
 # Agent Vault — Universal Governance Rules
 
-> Universal instructions for **all** AI coding agents (Antigravity, Claude Code, OpenCode, Codex, Cursor, or any `SKILL.md`-compatible client) operating inside `agent-vault` or reading its global skills.
+> Universal instructions for **all** AI coding agents (Antigravity, Claude Code, OpenCode, Codex, Cursor, or any `SKILL.md`-compatible client) operating inside `agent-vault` or reading its global skills & MCP registry.
 
 ## 1. Repository Architecture
 
-`agent-vault` is an agent-agnostic, domain-isolated skill library using the cross-tool `skills/<skill-name>/SKILL.md` standard.
+`agent-vault` is an agent-agnostic, domain-isolated skill & MCP library using the cross-tool `skills/<skill-name>/SKILL.md` standard.
 
 - `skills/` — Authoritative source for all skills (linked globally across agent clients via OS junctions/symlinks).
+- `mcp/registry.json` — Canonical cross-agent MCP server registry using `${ENV_VAR}` placeholders (never commit secrets; store local keys in gitignored `.env`).
 - `INBOX.md` & `inbox-media/` — Staging queue for raw YouTube links, Instagram Reel notes/screenshots, GitHub skill repos, and component snippets.
-- `scripts/` — Idempotent OS bootstrap scripts (`bootstrap-windows.ps1`, `bootstrap-unix.sh`).
-- `BOOTSTRAP.md` — OS-detection runbook for linking `skills/` on any new machine.
+- `scripts/` — Idempotent OS bootstrap scripts (`bootstrap-windows.ps1`, `bootstrap-unix.sh`) linking `skills/` and compiling `mcp/registry.json` into Antigravity, Claude Code, and OpenCode.
+- `BOOTSTRAP.md` — OS-detection runbook for linking skills and MCPs on any new machine.
 - `CLAUDE.md` — Exact mirror of `AGENTS.md` for Claude Code compatibility. **Keep `CLAUDE.md` synced whenever `AGENTS.md` changes.**
 
 ## 2. Progressive Disclosure & Budget Rules
@@ -29,7 +30,9 @@
 3. **Flavor Lifecycle Metadata (Rule C):**
    - Every `references/flavor-*.md` must begin with YAML frontmatter: `status` (`active | experimental | archived`), `vibe`, and `libraries`. Archive weak/superseded flavors instead of deleting history.
 
-## 4. Maintenance & Linking
+## 4. Maintenance, Video OCR & Linking
 
 - Use `skills/vault-manager/SKILL.md` when asked to triage `INBOX.md`, install external GitHub skills, save component snippets, or audit line/character budgets.
-- To link `skills/` globally on a new machine, follow `BOOTSTRAP.md`.
+- When a YouTube link or local video lacks a transcript, run `skills/vault-manager/scripts/extract_video_overlays.py` using its local `.venv` Python interpreter.
+- Use `skills/mcp-ops/SKILL.md` when toggling MCP servers (`playwright`, `21st`) or configuring `@aceternity/*` / `@magicui/*` registries through `shadcn`.
+- To link `skills/` and compile `mcp/registry.json` on a new machine, follow `BOOTSTRAP.md`.
