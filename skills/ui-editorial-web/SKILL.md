@@ -1,0 +1,47 @@
+---
+name: ui-editorial-web
+description: >-
+  Editorial web design, motion, and interactive diagram system.
+  USE WHEN building personal portfolios, product landing pages, storytelling case
+  studies, subtle micro-interactions, Lenis smooth scroll, or interactive SVG
+  diagrams.
+  DO NOT USE WHEN building functional app screens, dashboards, tables, forms,
+  video editing/Remotion pipelines, or static marketing posters.
+---
+
+# UI Editorial Web
+
+Craft restrained, high-craft editorial web experiences with intentional typography, tactile micro-interactions, smooth scrolling, and clear interactive diagrams.
+
+## Non-Negotiable Constraints
+
+- **One-Flavor Isolation Rule:** Load **at most ONE** `flavor-*.md` file per task alongside [anti-slop-baseline.md](./references/anti-slop-baseline.md). **Never** blend multiple flavors together unless the user explicitly asks for multiple design options—in which case generate distinct variants mapped 1-to-1 to separate flavors (e.g., Option A = `flavor-editorial-journal`, Option B = `flavor-bento-saas`).
+- **Ban scroll-jacking:** Never override native scrollbar physics with step-snapping traps or locked scroll sections.
+- **Ban 3D & WebGL bloat:** No gratuitous Three.js scenes, particle backgrounds, or 3D scroll-linked gimmicks unless explicitly requested by the user.
+- **60fps & reduced-motion discipline:** Gate non-essential motion behind `prefers-reduced-motion: reduce`; animate only GPU-composited properties (`transform`, `opacity`, `clip-path`, SVG `stroke-dashoffset`).
+
+## Flavor Selection Matrix (Pick At Most ONE)
+
+| Flavor File | Status | Vibe & Best For | Load Condition |
+| :--- | :--- | :--- | :--- |
+| [flavor-editorial-journal.md](./references/flavor-editorial-journal.md) | `active` | Serif-led essay/portfolio, warm paper/ink contrast, generous whitespace | Portfolios, founder letters, case studies, writing-first sites |
+| [flavor-bento-saas.md](./references/flavor-bento-saas.md) | `active` | Modular bento grid, crisp 1px hairlines, interactive product/API diagrams | Developer tools, SaaS launch pages, technical product showcases |
+
+*(Never load an `archived` flavor unless the user explicitly names it.)*
+
+## Reference Routing Table
+
+Read technical references **ONLY** when the sub-task requires them:
+
+| Sub-Task | Reference File | Load Condition |
+| :--- | :--- | :--- |
+| Baseline hygiene, contrast, CLS & typography floor | [anti-slop-baseline.md](./references/anti-slop-baseline.md) | **Always** load for any editorial web task |
+| Smooth scroll, Motion integration, reveal curves | [lenis-motion.md](./references/lenis-motion.md) | Task uses Lenis, Motion/Framer Motion, or scroll reveals |
+| Interactive diagrams, animated paths, schematics | [interactive-svg.md](./references/interactive-svg.md) | Task includes interactive or animated SVG diagrams |
+| Reusable hero, bento, card, or nav snippets | [curated-components.md](./references/curated-components.md) | Task needs or saves a 21st.dev / Reel component snippet |
+
+## Execution Workflow
+
+1. **Select ONE flavor + baseline:** Read `anti-slop-baseline.md` and pick **one** matching `flavor-*.md` from the Flavor Selection Matrix (default to `flavor-editorial-journal.md` for narrative sites or `flavor-bento-saas.md` for product sites if unspecified).
+2. **Load needed technical refs:** Consult the Reference Routing Table only for active needs (`lenis-motion.md`, `interactive-svg.md`, `curated-components.md`).
+3. **Verify:** Check mobile & desktop viewports, `prefers-reduced-motion`, zero layout shift (CLS), and clean keyboard navigation.

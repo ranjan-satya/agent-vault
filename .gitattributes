@@ -1,0 +1,2 @@
+# Keep Unix shell scripts LF-only even on Windows checkouts
+*.sh text eol=lf
