@@ -1,25 +1,25 @@
 ---
 name: media-video-motion
 description: >-
-  Programmatic video production, timeline NLE editing, screen-recording, and
-  encoding workflow.
+  Programmatic video production, timeline NLE editing, FFmpeg encoding, and
+  on-demand 3D/Blender scene workflows.
   USE WHEN creating Remotion video templates, programmatic product demos,
-  FFmpeg compression/encoding pipelines, or timeline editing workflows in
-  Premiere Pro (including premiere-pro-mcp).
+  FFmpeg compression/encoding pipelines, Premiere Pro timeline edits
+  (premiere-pro-mcp), or Blender 3D bpy/mcp-for-blender scenes.
   DO NOT USE WHEN building interactive web or desktop app UIs, landing pages,
-  3D Blender modeling, or static marketing posters and OpenGraph images.
+  or static 2D marketing posters and OpenGraph images.
 ---
 
-# Media Video & Motion
+# Media, Video & 3D Production
 
-Produce crisp programmatic videos (Remotion), lossless-looking lightweight encodes (FFmpeg), and disciplined timeline edits (Premiere Pro / NLE).
+Produce deterministic programmatic videos (Remotion), lightweight delivery encodes (FFmpeg), timeline NLE edits (Premiere Pro), and on-demand 3D/Blender assets—strictly isolated from web and app UIs.
 
 ## Non-Negotiable Constraints
 
 - **Deterministic Remotion rendering:** Derive every visual value from `useCurrentFrame()`, `interpolate()`, and `spring()`. Never use CSS transitions, `setTimeout`, or `requestAnimationFrame`.
-- **On-demand NLE MCP only:** Keep any NLE MCP server (such as `premiere-pro-mcp`) set to `"enabledByDefault": false` in `mcp/registry.json` until actively editing a timeline; disable it afterward to keep context lean.
-- **Strict aspect & FPS lock:** Declare explicit resolution (`1920x1080`, `1080x1920`, or `1080x1080`) and frame rate (`30` or `60` fps) before authoring scenes or sequences.
-- **Delivery-safe encoding:** Always output `yuv420p` pixel format and `+faststart` moov atom placement for web/social MP4 playback, preserving high-bitrate intermediates until final export.
+- **On-demand specialized MCPs only:** Keep heavy MCP servers (`premiere-pro-mcp`, `mcp-for-blender`) set to `"enabledByDefault": false` in `mcp/registry.json` until actively needed; disable them afterward to keep context lean.
+- **Strict aspect & FPS lock (Video):** Declare explicit resolution (`1920x1080`, `1080x1920`, or `1080x1080`) and frame rate (`30`/`60` fps) before authoring scenes; output `yuv420p` + `+faststart` for web/social MP4s.
+- **Scale & hygiene (3D/Blender):** Never inject 3D/WebGL bloat into web UIs; use metric scale (`1 BU = 1m`) and apply scale before modifiers when scripting `bpy`.
 
 ## Reference Routing Table
 
@@ -27,11 +27,12 @@ Read files in `references/` **ONLY** when the current sub-task matches the condi
 
 | Sub-Task | Reference File | Load Condition |
 | :--- | :--- | :--- |
-| Remotion scenes, screen recordings, FFmpeg presets & audio | [demo-video-pipeline.md](./references/demo-video-pipeline.md) | Authoring Remotion compositions, trimming/zooming recordings, or running FFmpeg commands |
-| Timeline NLE editing & `premiere-pro-mcp` workflows | [nle-premiere-workflow.md](./references/nle-premiere-workflow.md) | Editing Premiere Pro sequences, tracks, markers, transitions, or using `premiere-pro-mcp` |
+| Remotion scenes, screen recordings, FFmpeg presets | [demo-video-pipeline.md](./references/demo-video-pipeline.md) | Authoring Remotion compositions, trimming recordings, or running FFmpeg commands |
+| Timeline NLE editing & `premiere-pro-mcp` workflows | [nle-premiere-workflow.md](./references/nle-premiere-workflow.md) | Editing Premiere Pro sequences, tracks, markers, or using `premiere-pro-mcp` |
+| Blender `bpy` scenes, renders & `mcp-for-blender` | [blender-scene-workflow.md](./references/blender-scene-workflow.md) | Explicitly working on 3D scenes, Blender `bpy` scripts, or `mcp-for-blender` |
 
 ## Execution Workflow
 
-1. **Choose the right track:** Use `demo-video-pipeline.md` for code-driven/FFmpeg video, or `nle-premiere-workflow.md` for timeline NLE edits.
-2. **Lock format & safety:** Confirm aspect ratio, FPS, duration budget, and back up `.prproj` before batch NLE edits.
-3. **Render & verify:** Inspect preview frames/cuts, verify audio sync (`-14 LUFS`), and validate final codec/pixel format metadata.
+1. **Select one track:** Load only the matching reference (`demo-video-pipeline.md`, `nle-premiere-workflow.md`, or `blender-scene-workflow.md`).
+2. **Lock format & safety:** Confirm resolution/FPS (or metric scale for 3D) and back up `.prproj`/`.blend` before batch mutations.
+3. **Preview & verify:** Inspect preview frames/renders first, verify audio (`-14 LUFS`) or clean mesh/export orientation, then run final output.

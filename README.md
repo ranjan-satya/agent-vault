@@ -19,8 +19,7 @@ agent-vault/
 └── skills/
     ├── ui-editorial-web/       # Portfolios, landing pages, Lenis, interactive SVGs
     ├── ui-utilitarian-app/     # Fast, dense app UIs, tables, forms, zero fluff
-    ├── media-video-motion/     # Remotion, FFmpeg, and timeline NLE (Premiere Pro)
-    ├── 3d-modeling-blender/    # Blender bpy scripting & on-demand mcp-for-blender
+    ├── media-video-motion/     # Remotion, FFmpeg, Premiere Pro NLE & on-demand Blender 3D
     ├── brand-marketing-assets/ # Launch posters, OG cards, social graphics
     ├── mcp-ops/                # On-demand MCP toggling & @aceternity/@magicui usage
     └── vault-manager/          # 2-phase gatekeeper, INBOX triage & Video Intel OCR
@@ -65,5 +64,5 @@ Both scripts idempotently link `skills/` and merge `mcp/registry.json` (with `.e
 - **Single Flavor:** *"Build my developer portfolio using `ui-editorial-web` (`flavor-editorial-journal`)."*
 - **Product / Technical Landing Page:** *"Create a product launch page using `ui-editorial-web` (`flavor-bento-saas`)."*
 - **Dense Functional App:** *"Build this ledger view using `ui-utilitarian-app` (`flavor-swiss-tabular`)."*
-- **3D / NLE Work (Isolated Domains):** *"Create a Blender product studio rig using `3d-modeling-blender`"* or *"Prep a Premiere timeline edit via `media-video-motion`."*
+- **3D / NLE Work (On-Demand References):** *"Create a Blender product studio rig using `media-video-motion` (`blender-scene-workflow.md`)"* or *"Prep a Premiere timeline edit via `media-video-motion`."*
 - **Multi-Option Comparison (1-to-1 Variant Mapping):** *"Give me two distinct landing page concepts using `ui-editorial-web`: Option A using `flavor-editorial-journal`, Option B using `flavor-bento-saas`."*
