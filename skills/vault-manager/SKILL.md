@@ -1,46 +1,51 @@
 ---
 name: vault-manager
 description: >-
-  Maintenance and triage utility for the agent-agnostic agent-vault repository.
-  USE ONLY WHEN the user explicitly asks to process/triage INBOX.md, install or
-  categorize a GitHub skill into the vault, save a component snippet (e.g. from
-  21st.dev), bootstrap global skill/MCP links, or audit agent-vault structure.
-  DO NOT USE WHEN building websites, apps, videos, or marketing graphics.
+  Opinionated gatekeeper and triage utility for the agent-vault repository.
+  USE ONLY WHEN the user pastes a link to evaluate, asks to process/triage
+  INBOX.md, install or categorize a GitHub skill or MCP server, save a
+  component snippet, bootstrap global links, or audit agent-vault structure.
+  DO NOT USE WHEN building websites, apps, 3D scenes, videos, or marketing assets.
 ---
 
-# Vault Manager
+# Vault Manager (Gatekeeper & Triage)
 
-Maintain `agent-vault` as a clean, agent-agnostic, strictly domain- and flavor-isolated skill & MCP library. Follow `AGENTS.md` (keep `CLAUDE.md` synced).
+Protect `agent-vault` from bloat, overlap, and unvetted tools. Follow `AGENTS.md` (keep `CLAUDE.md` synced).
 
-## Filtering & Escalation Rules (Mandatory)
+## Mandatory 2-Phase Gatekeeper Workflow
 
-1. **Honor Filtering Notes First:** Before saving or editing any skill, read every inline user note next to the link in `INBOX.md` or chat (e.g., *"only take the navbar animation, skip the 3D hero"* or *"do not add this skill, just summarize it"*). Strictly **exclude** anything the user asked to skip.
-2. **Automatic 3-Tier Video Escalation:** Check metadata/captions first; if the skill name, repo URL, or technical steps are missing—or if the video is spoken in Hindi/English without captions—automatically run the `.venv` 3-tier extractor (`yt-dlp` captions -> `faster-whisper` multilingual transcription -> scene-change `rapidocr-onnxruntime` OCR) before classifying:
+Whenever the user pastes a YouTube/Reel/GitHub/tool link in chat or asks to triage `INBOX.md`, **DO NOT** create skills, edit `mcp/registry.json`, or install packages right away. Execute Phase 1 first and **WAIT** for approval:
+
+### Phase 1 — Critical Audit (Read-Only)
+1. **Extract & Honor Filtering Notes:** Read any inline include/exclude notes first (e.g., *"only take the navbar animation, skip the 3D hero"* or *"just summarize"*). For videos lacking full transcripts/details (Hindi/English/mixed), run `extract_video_intel.py` via `.venv`:
    - Windows: `.\skills\vault-manager\scripts\.venv\Scripts\python.exe .\skills\vault-manager\scripts\extract_video_intel.py "<url_or_path>"`
    - Unix/WSL2/macOS: `./skills/vault-manager/scripts/.venv/bin/python ./skills/vault-manager/scripts/extract_video_intel.py "<url_or_path>"`
+   For GitHub links, inspect README, skill/MCP source, dependencies, and tool count.
+2. **Overlap & Redundancy Audit:** Check existing `skills/` and `mcp/registry.json` to see what this duplicates or conflicts with.
+3. **Web Due Diligence:** Search the web for community feedback, maintenance health (recent commits, open issues), context-token overhead, and hidden paywalls/OS prerequisites.
+4. **Present the Honest Verdict:** Output a concise 4-part summary:
+   - **(a) What it adds:** Concrete new capability (excluding anything the user asked to skip).
+   - **(b) Overlap:** What `agent-vault` already covers.
+   - **(c) Pros, cons & health:** Maintenance status, token bloat, paywalls, or fragile dependencies.
+   - **(d) Recommendation:** Direct call — `Add`, `Merge partial rules only`, or `Skip`.
+5. **STOP & Ask for Confirmation:** Do not mutate any vault file or config until the user approves.
 
-## Conflict & Duplication Protocols
+### Phase 2 — Guided Installation (Only After User Approves)
+1. **Apply Rules A, B, and C:**
+   - **Rule A (Hygiene vs. Aesthetic):** General UI/UX hygiene merges into `<domain>/references/anti-slop-baseline.md` (never create duplicate audit files). Distinct visual/layout aesthetics become `references/flavor-<slug>.md` and register in the domain's **Flavor Selection Matrix**.
+   - **Rule B (One-Flavor Isolation):** UI domains load at most ONE `flavor-*.md` per task unless 1-to-1 options are requested.
+   - **Rule C (Lifecycle Frontmatter):** Every `flavor-*.md` begins with `status: active | experimental | archived`, `vibe`, and `libraries`.
+   - **MCP Servers:** Add approved MCPs to `mcp/registry.json` using `${ENV_VAR}` placeholders. Heavy or specialized servers (e.g., Blender, Premiere Pro, Playwright) MUST default to `"enabledByDefault": false`.
+2. **Sync Bootstrap Links:** Re-run `scripts/bootstrap-windows.ps1` or `scripts/bootstrap-unix.sh` so global skill links and agent MCP configs stay synced.
+3. **Explicit Manual-Action Report:** List every step requiring human/GUI action (e.g., installing desktop software like Blender or Premiere Pro, enabling a Blender `.py` addon or Adobe CEP panel inside the GUI, browser OAuth/API keys, or blocked URLs).
 
-- **Rule A (Hygiene vs. Aesthetic Triage):** General UI/UX hygiene merges into `<domain>/references/anti-slop-baseline.md` (no duplicate audit files). Distinct layout architectures or aesthetics become `references/flavor-<slug>.md` and register in that domain's **Flavor Selection Matrix**.
-- **Rule B (One-Flavor Isolation):** UI domains (`ui-editorial-web`, `ui-utilitarian-app`) load **at most ONE** `flavor-*.md` per task alongside `anti-slop-baseline.md` unless explicit 1-to-1 variants are requested.
-- **Rule C (Lifecycle Frontmatter):** Every `references/flavor-*.md` starts with `status: active | experimental | archived`, `vibe`, and `libraries`. Archive weak flavors instead of deleting history.
+## Budget Guardrails & Reference Routing
 
-## Budget Guardrails
-
-- Every `SKILL.md`: strictly **under 150 lines**; frontmatter `description`: **under 1,024 chars** with `USE WHEN` and `DO NOT USE WHEN`.
-
-## Reference Routing Table
+- Keep every `SKILL.md` strictly **under 150 lines** and `description` **under 1,024 chars** (`USE WHEN` / `DO NOT USE WHEN`).
 
 | Maintenance Task | Target Path | Load Condition |
 | :--- | :--- | :--- |
 | Triage raw links, notes, or Reel media | `INBOX.md` + `inbox-media/` | User asks to triage/process inbox |
 | Extract captions, Hindi/English speech & OCR | `scripts/extract_video_intel.py` | Video lacks transcript or technical details/URLs |
-| Store a reusable 21st.dev / Reel component | `skills/ui-editorial-web/references/curated-components.md` | User asks to save a component snippet |
-| Merge hygiene rules or add a flavor | `skills/<domain>/references/` + `SKILL.md` | Routing triaged knowledge or GitHub skills |
-| Bootstrap skills & MCP links on any OS | `BOOTSTRAP.md` + `scripts/` + `mcp/registry.json` | User asks to bootstrap/sync links or MCP configs |
-
-## Execution Workflow
-
-1. **Read Notes & Escalate:** Read user filtering notes, inspect media/metadata, and run `extract_video_intel.py` when captions/details are missing.
-2. **Filter & Route:** Strip excluded parts per user notes, apply **Rules A/B/C**, and save only the distilled essence into the matching domain.
-3. **Archive & Audit:** Move processed `INBOX.md` items to **Processed Archive** and verify `<150` line / `<1,024` char budgets.
+| Store a curated 21st.dev / Reel snippet | `skills/ui-editorial-web/references/curated-components.md` | Approved editorial web snippet |
+| Sync MCP registry or toggle servers | `mcp/registry.json` + `scripts/` | Installing/toggling an approved MCP |

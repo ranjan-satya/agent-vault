@@ -20,7 +20,20 @@
 2. **Sharp Frontmatter Isolation:** Every `SKILL.md` YAML frontmatter must keep `description` **under 1,024 characters** with explicit **USE WHEN** and **DO NOT USE WHEN** clauses so domains never collide.
 3. **On-Demand References:** Store detailed rules, checklists, and snippets inside `skills/<domain>/references/`. Only load a reference file when the task matches its **Reference Routing Table** or **Flavor Selection Matrix** condition.
 
-## 3. Conflict, Hygiene & Flavor Isolation Rules
+## 3. Mandatory Gatekeeper Workflow ("Honest Verdict -> Approval -> Install")
+
+When a user pastes a YouTube/Reel/GitHub/tool link or asks to triage `INBOX.md`, **NEVER** mutate `skills/` or `mcp/registry.json` immediately:
+
+1. **Phase 1 — Critical Audit (Read-Only):**
+   - Extract the core tool/skill/MCP (using `extract_video_intel.py` for videos lacking transcripts or repo inspection for GitHub URLs), strictly honoring any user include/exclude notes.
+   - Audit existing `skills/` and `mcp/registry.json` for overlap or redundancy.
+   - Search the web for maintenance health, community feedback, context-token overhead, and hidden paywalls/OS prerequisites.
+   - Deliver a concise **Honest Verdict**: (a) What it adds, (b) Overlap with existing vault items, (c) Pros/cons & maintenance health, and (d) Direct recommendation (`Add`, `Merge partial rules only`, or `Skip`), then **STOP and wait for user approval**.
+2. **Phase 2 — Guided Installation (Only After Approval):**
+   - Apply Rules A, B, and C (below) for skills, or add approved MCPs to `mcp/registry.json` (defaulting heavy/specialized servers like Blender or Premiere Pro to `"enabledByDefault": false`).
+   - Re-run the OS bootstrap script and explicitly list any remaining **manual/GUI steps** (desktop software installs, Blender `.py` addon or Adobe CEP panel activation, API keys/OAuth, or blocked URLs).
+
+## 4. Conflict, Hygiene & Flavor Isolation Rules
 
 1. **Hygiene vs. Aesthetic Triage (Rule A):**
    - General UI/UX hygiene (spacing, contrast, accessibility, form alignment, anti-slop checks) belongs ONLY in `skills/<domain>/references/anti-slop-baseline.md`. Merge novel rules there—never create duplicate audit files.
@@ -31,9 +44,9 @@
 3. **Flavor Lifecycle Metadata (Rule C):**
    - Every `references/flavor-*.md` must begin with YAML frontmatter: `status` (`active | experimental | archived`), `vibe`, and `libraries`. Archive weak/superseded flavors instead of deleting history.
 
-## 4. Maintenance, Video OCR & Linking
+## 5. Maintenance, Video Intelligence & Linking
 
-- Use `skills/vault-manager/SKILL.md` when asked to triage `INBOX.md`, install external GitHub skills, save component snippets, or audit line/character budgets.
-- When a YouTube link or local video lacks a transcript or hides details on screen, run `skills/vault-manager/scripts/extract_video_intel.py` using its local `.venv` Python interpreter (3-tier captions, multilingual `faster-whisper` transcription, and scene-change OCR).
-- Use `skills/mcp-ops/SKILL.md` when toggling MCP servers (`playwright`, `21st`) or configuring `@aceternity/*` / `@magicui/*` registries through `shadcn`.
+- Use `skills/vault-manager/SKILL.md` for `INBOX.md` triage, critical link evaluation, skill/MCP installation, and vault audits.
+- When a video lacks a transcript or hides details on screen, run `skills/vault-manager/scripts/extract_video_intel.py` using its local `.venv` Python interpreter.
+- Use `skills/mcp-ops/SKILL.md` when toggling MCP servers (`playwright`, `21st`, Blender/NLE servers) or configuring `@aceternity/*` / `@magicui/*` registries via `shadcn`.
 - To link `skills/` and compile `mcp/registry.json` on a new machine, follow `BOOTSTRAP.md`.
