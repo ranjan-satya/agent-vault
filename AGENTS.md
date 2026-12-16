@@ -33,6 +33,6 @@
 ## 4. Maintenance, Video OCR & Linking
 
 - Use `skills/vault-manager/SKILL.md` when asked to triage `INBOX.md`, install external GitHub skills, save component snippets, or audit line/character budgets.
-- When a YouTube link or local video lacks a transcript, run `skills/vault-manager/scripts/extract_video_overlays.py` using its local `.venv` Python interpreter.
+- When a YouTube link or local video lacks a transcript or hides details on screen, run `skills/vault-manager/scripts/extract_video_intel.py` using its local `.venv` Python interpreter (3-tier captions, multilingual `faster-whisper` transcription, and scene-change OCR).
 - Use `skills/mcp-ops/SKILL.md` when toggling MCP servers (`playwright`, `21st`) or configuring `@aceternity/*` / `@magicui/*` registries through `shadcn`.
 - To link `skills/` and compile `mcp/registry.json` on a new machine, follow `BOOTSTRAP.md`.

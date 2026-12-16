@@ -4,7 +4,11 @@
     "shadcn": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "shadcn@latest", "mcp"],
+      "args": [
+        "-y",
+        "shadcn@latest",
+        "mcp"
+      ],
       "enabledByDefault": true,
       "description": "Official shadcn MCP server; also resolves @aceternity/* and @magicui/* namespaces via project components.json registries."
     },
@@ -20,13 +24,18 @@
       "headers": {
         "x-api-key": "${API_KEY_21ST}"
       },
-      "enabledByDefault": false,
+      "enabledByDefault": true,
       "description": "Unified 21st.dev component MCP server. Enable after setting API_KEY_21ST in .env."
     },
     "playwright": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "@playwright/mcp@latest", "--browser", "firefox"],
+      "args": [
+        "-y",
+        "@playwright/mcp@latest",
+        "--browser",
+        "firefox"
+      ],
       "enabledByDefault": false,
       "description": "Microsoft Playwright MCP for browser inspection and E2E verification. Keep disabled when idle."
     }
