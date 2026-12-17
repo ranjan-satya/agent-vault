@@ -26,6 +26,7 @@ Craft restrained, high-craft editorial web experiences with intentional typograp
 | :--- | :--- | :--- | :--- |
 | [flavor-editorial-journal.md](./references/flavor-editorial-journal.md) | `active` | Serif-led essay/portfolio, warm paper/ink contrast, generous whitespace | Portfolios, founder letters, case studies, writing-first sites |
 | [flavor-bento-saas.md](./references/flavor-bento-saas.md) | `active` | Modular bento grid, crisp 1px hairlines, interactive product/API diagrams | Developer tools, SaaS launch pages, technical product showcases |
+| [flavor-image-first-grid.md](./references/flavor-image-first-grid.md) | `active` | Full-bleed photographic/media stage, dark scrims, quiet guide rails | Studio showcases, atmospheric/cinematic product landing pages |
 
 *(Never load an `archived` flavor unless the user explicitly names it.)*
 
@@ -36,6 +37,7 @@ Read technical references **ONLY** when the sub-task requires them:
 | Sub-Task | Reference File | Load Condition |
 | :--- | :--- | :--- |
 | Baseline hygiene, contrast, CLS & typography floor | [anti-slop-baseline.md](./references/anti-slop-baseline.md) | **Always** load for any editorial web task |
+| Visual concepts first, `design.md` spec lock & layered polish | [pictures-first-workflow.md](./references/pictures-first-workflow.md) | Starting a visually high-stakes landing page from scratch |
 | Easing curves, spring physics, durations & perf cheatsheet | [motion-craft.md](./references/motion-craft.md) | Task includes UI micro-interactions, popovers, drawers, or transitions |
 | Smooth scroll, Motion integration, reveal curves | [lenis-motion.md](./references/lenis-motion.md) | Task uses Lenis, Motion/Framer Motion, or scroll reveals |
 | Interactive diagrams, animated paths, schematics | [interactive-svg.md](./references/interactive-svg.md) | Task includes interactive or animated SVG diagrams |

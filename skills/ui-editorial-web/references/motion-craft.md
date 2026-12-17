@@ -32,3 +32,7 @@ Never use built-in weak CSS easings, and **never use `ease-in` for UI entrances*
 - Keep animated `blur()` under `20px`.
 - Drive high-frequency pointer/scroll updates via `useSpring` or `ref.current.style`, never React `useState` per frame.
 - **Zero interaction CLS:** Reserve space for dynamic labels (`Save` -> `Saving…`), validation errors, and async banners so interactive buttons never shift before a click.
+
+## 5. Editorial Choreography & Single Signature Moment
+- **One hero moment per page:** Give the page **one** memorable entrance/interaction; keep subsequent section lines, borders, and reveals quiet.
+- **Word-by-word reveal cadence:** When revealing hero headlines word by word (`opacity: 0 -> 1`, `translateY(10px -> 0)` + optional subtle `<= 8px` blur), use `40–90ms` stagger per word (`~500ms` `ease-out`, zero bounce) and render flat/instant when `prefers-reduced-motion: reduce` is active.
