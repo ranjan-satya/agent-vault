@@ -6,7 +6,7 @@ High-leverage workflow for visually demanding landing pages (distilled from Desi
 Do not start visually complex landing pages with blind code generation.
 1. **Generate or gather section concepts first:** Use your available `image-generator` subagent (or user-provided inspiration screenshots in `inbox-media/`) to create `16:9` section concepts one section at a time (hero first, then features, pricing, footer).
 2. **Pick one winner before coding:** Generating and discarding cheap visual concepts beats building and refactoring multiple full coded sections.
-3. **Analyze before implementing:** Extract the winning image's exact spatial proportions, focal anchor, grid rails, typography scale, palette, and negative space—then build faithfully instead of drifting back to generic SaaS defaults.
+3. **Analyze before implementing:** Extract the winning image's exact spatial proportions, focal anchor, grid rails, typography scale, palette, and negative space—then build faithfully instead of drifting back to generic SaaS defaults. Use reference screenshots **for layout & rhythm inspiration only**: keep original content/branding, and verify commercial font licenses (mapping proprietary brand fonts to free Google Fonts or Fontshare equivalents unless licensed).
 
 ## 2. Lock the Visual Recipe (`design.md`)
 Once the hero and first section feel right, lock the tokens in a short project `design.md` so every later section stays cohesive:

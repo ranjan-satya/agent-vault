@@ -74,3 +74,8 @@ When ready, open **any** AI agent (Antigravity, Claude Code, OpenCode, Codex, Cu
 - **[2026-12-19] David Feldman (`theecommguy`) — *10 Design Tips for Better UI/UX*** (`https://www.instagram.com/reel/DgJO_e6tVkF/`)
   - **Added Partial Rules (`motion-craft.md` Sections 2 & 5):** Asymmetric exits (`~30%` shorter than entrances) across `App + Editorial`, plus strictly guarded `Editorial / Consumer only` expressiveness (capped `30–50ms` list stagger, subtle anticipation wind-up, `30–60ms` follow-through settle, and curved X/Y arc paths for add-to-cart/fly-to-target).
   - **Skipped 6 Duplicates:** `150–250ms` dropdowns, `scale(0.95)` popovers, toggle squash & stretch, `--ease-in-out` moves, zero bounce on everyday dialogs, and banned utilitarian list staggers were already covered.
+
+- **[2026-12-19] `digitflo` — *8 AI Design Reference Sites (Hindi)*** (`https://www.instagram.com/reel/Dg1ZUi2Ic_4/`)
+  - **Added 6 Free Galleries (`design-references.md` Section 1):** `landdding.com`, `recent.design`, `footer.design`, `60fps.design`, `iconly.design`, and `fontinlogo.com` (free brand font lookup only -> map to open-source Google Fonts / Fontshare).
+  - **Added Guardrail (`pictures-first-workflow.md`):** Explicit reminder to use screenshot references for layout/rhythm only (never copy branding) and check commercial font licenses before shipping.
+  - **Skipped Paid Resources:** Excluded `motionin.design` (paid prompt unlocks) and `backgrounds.supply` (paid pack) per zero-spend preference.

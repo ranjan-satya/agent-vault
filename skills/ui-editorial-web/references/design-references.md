@@ -14,6 +14,12 @@ Persistent inspiration library extracted from vetted videos, repositories, and i
 | [threeui.com/saltmere](https://threeui.com/saltmere) *(Meng To)* | **Free Live Demo** (`MengTo/Skills` MIT snippets) | Atmospheric landing pages, tight-big/loose-small type, dark border glints | `Geist` (`400`, `-0.025em`) + `Geist Mono` (`>= 11px`) pairing, 4-color discipline, `1px` `mask-composite` gradient-border flashlight |
 | [aiforui.dev](https://aiforui.dev) *(Emil Kowalski)* | **Public Reference** (`emilkowalski/skills` MIT) | Micro-interaction physics, zero-CLS UI engineering | Frequency decision matrix, `scale(0.95)` minimum entrance, origin-aware popovers, instant subsequent tooltips |
 | [lawsofux.com](https://lawsofux.com) *(Jon Yablonski)* | **Free & Open** | Quantitative UX & cognitive ergonomics | Doherty Threshold (`<= 400ms`), Fitts's Law (`40–44px` hit areas), Hick's Law (progressive disclosure), Miller's Law, Postel's Law |
+| [landdding.com](https://landdding.com) | **Free Gallery** | Curated landing pages tagged by section (hero, pricing, big footer) | Modern editorial/SaaS layout structures, Webflow/Framer composition patterns, oversized footer anchors |
+| [recent.design](https://recent.design) | **Free Gallery** | Daily lightweight web & UI showcase | Fresh layout pacing, typography pairings, minimalist visual framing |
+| [footer.design](https://footer.design) | **Free Gallery** | Website footers only | Minimal copyright strips, structured SaaS sitemaps, giant wordmark footers |
+| [60fps.design](https://60fps.design) | **Free Gallery** | Frame-by-frame mobile & consumer UI motion | Gesture flows, sheet transitions, mobile micro-interaction timing (free gallery browsing) |
+| [iconly.design](https://iconly.design) | **Free Gallery** | App, game, and web-app icon inspiration | Icon silhouettes, color contrast, mark composition for logo/icon concepts |
+| [fontinlogo.com](https://fontinlogo.com) | **Free Lookup** *(ignore paid exports)* | Brand typography discovery | Identify font style vibes behind logos, then map to free Google Fonts / Fontshare equivalents (verify license before shipping) |
 
 ---
 
