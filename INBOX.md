@@ -65,3 +65,8 @@ When ready, open **any** AI agent (Antigravity, Claude Code, OpenCode, Codex, Cu
 - **[2026-12-19] Charles Liu (`@charles.unemployed`) — *10 Niche Animation Hacks (In under 50 seconds)*** (`https://www.instagram.com/reel/Df2jIVJxcTM/`)
   - **Added 4 Net-New Defaults (`motion-craft.md` Section 6):** **Error Input Shake** (`translateX` `360ms`), **CSS Accordions `interpolate-size: allow-keywords`**, and **Instant Theme Switch** (`.theme-switching * { transition: none !important }`) as `App + Editorial`; **Carousel / Drag Rubber-Banding** (`over / (over + 150)`) as `Editorial / Consumer only`.
   - **Skipped 6 Duplicates:** Scale from `0.97` (`0.95`), press `scale(0.97)`, directional stepper slides, `transform` over `left`/`top`, tooltip instant adjacent hover, and velocity springs were already present in `motion-craft.md`.
+
+- **[2026-12-19] Shiv (`@shiv.remastered`) — *11 More Microinteractions (Part 2)*** (`https://www.instagram.com/reel/Dgz3A-WSu2P/`)
+  - **Added & Upgraded (`App + Editorial` in `motion-craft.md` Section 6):** Connected step progress track, live input requirement validation, swipe-to-action list reveal, selection-bounds floating toolbar, multi-selection drag card stack, last-item-to-empty-state collapse/rise handoff (`200ms -> 220ms`), plus optional toggle-origin `startViewTransition` circular theme reveal alongside instant fallback.
+  - **Added (`Editorial / Consumer only`):** Subtle `360ms` particle completion burst (excluded from routine SaaS checkboxes) and broadened overdrag rubber-banding note to bounded custom lists.
+  - **Skipped Duplicates:** Skeleton handoff and Hold-to-confirm (`600ms–1.2s`) were already present from Reel #5.
