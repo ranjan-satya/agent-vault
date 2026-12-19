@@ -40,21 +40,27 @@ Never use built-in weak CSS easings, and **never use `ease-in` for UI entrances*
 
 ## 6. Standard Component Interaction Defaults (Always Apply)
 
-Unlike macro hero/page aesthetics (which belong to **isolated flavors**), component-level micro-interactions below apply **by default whenever that component is added** to an interactive UI (respecting `prefers-reduced-motion` and skipping animation on 100+/day utilitarian keyboard shortcuts):
+Unlike macro hero/page aesthetics (which belong to **isolated flavors**), component-level micro-interactions below apply **automatically whenever that component is added** to an interactive UI (respecting `prefers-reduced-motion` and skipping animation on `100+/day` keyboard shortcuts). Rows tagged **`App + Editorial`** also apply in `ui-utilitarian-app`; rows tagged **`Editorial / Consumer only`** must stay out of dense utilitarian workflows:
 
-| Component | Mandatory Interaction Default |
-| :--- | :--- |
-| **Buttons / Pressables** | `transform: scale(0.97)` on `:active` (`100–160ms` `--ease-out`), `whitespace-nowrap` single-line label |
-| **Popovers / Menus** | Origin-aware (`transform-origin: var(--transform-origin)`), enter from `scale(0.95); opacity: 0` (`150–250ms` `--ease-out`); modals stay `transform-origin: center` |
-| **Tooltips** | Initial hover delay; adjacent tooltips open **instantly** (`0ms` delay/animation) while one is already open |
-| **Nav / List Highlight Rows** | Negative inline margin matching inline padding (`margin-inline: -10px; padding-inline: 10px`) so the highlight sticks out and text never shifts sideways |
-| **Dynamic Bounds Containers** | Two-div `ResizeObserver` (`useMeasure`) wrapping outer container (`bounds.width > 0 ? bounds.width : "auto"`) so height/width changes glide smoothly |
-| **Scrollable Drawers / Dialogs** | `overscroll-behavior: contain` + `--ease-drawer` (`200–350ms`) |
-| **Tab Switchers / Indicators** | Animate `position + width` together (`layoutId` shared pill/underline, `spring` with zero bounce) so the active highlight glides smoothly |
-| **Number Counters** | Smooth count-up / digit transition paired with `font-variant-numeric: tabular-nums` so numbers never jitter horizontally |
-| **Icon Swaps / Morphs** | Animate in-place inside one cell (`rotate ±45°`, `200–300ms` `--ease-out`, or `scale + <= 2px blur` spring) instead of an abrupt cut |
-| **Expanding Action Buttons** | Reveal secondary label cleanly on both `hover` and `:focus-visible` so keyboard users get the full label |
-| **Multi-Step / Wizard Flows** | `direction`-aware slide (`Forward` enters from right, `Back` enters from left) |
-| **Sortable Lists, Drag & Undo** | Spatial FLIP / `layout` row reordering (`<= 200ms`; skip in 100+/day utilitarian tables), live sibling displacement during drag, and animated Undo returning deleted items to their exact original slot |
-| **Magnetic CTAs *(Editorial only)*** | Subtle pointer lean (`max offset <= 10px`, desktop `@media (hover: hover) and (pointer: fine)` only); **never** use on utilitarian/form buttons |
-| **Toggle Switches** | *(Add dedicated spring / stretch-and-squash defaults here when curated from upcoming Reels)* |
+| Component | Scope | Mandatory Interaction Default |
+| :--- | :--- | :--- |
+| **Buttons / Pressables** | `App + Editorial` | `transform: scale(0.97)` on `:active` (`100–160ms` `--ease-out`), `whitespace-nowrap` single-line label |
+| **Toggle Switches** | `App + Editorial` | **Toggle squash:** Thumb stretches subtly horizontally during slide (`scaleX` ~`1.15–1.25` via spring/keyframes), then settles round on landing (`<= 220ms`; instant/opacity swap under `prefers-reduced-motion`) |
+| **Tab Switchers / Pills** | `App + Editorial` | **Tab pill glide:** Shared `layoutId` pill moves its leading edge slightly ahead of its trailing edge (asymmetric edge spring / `position + width`) so the pill glides and settles cleanly without overshoot |
+| **Hold-to-Confirm Destructive Actions** | `App + Editorial` | **Safety fill-and-drain:** Press-and-hold (pointer + `Space`/`Enter`) fills a progress track (`>= 600ms`); releasing early smoothly drains the fill back cleanly with zero destructive trigger |
+| **Skeleton Handoff** | `App + Editorial` | **Shimmer-to-content reveal:** Transition from shimmer into real loaded content via smooth crossfade / clip reveal with zero layout shift (`CLS = 0`) instead of an abrupt DOM pop |
+| **Button to Progress** | `App + Editorial` | **Inline bar morph:** Action button (`Upload`/`Export`) smoothly morphs into a bounded progress track (`tabular-nums` `%`), holds brief confirmation, then returns cleanly without shifting siblings |
+| **Popovers / Origin-Aware Menus** | `App + Editorial` | **Origin-aware grow:** Grow from the clicked trigger (`transform-origin: var(--transform-origin)`), enter from `scale(0.95); opacity: 0` (`150–250ms` `--ease-out`); modals stay `transform-origin: center` |
+| **Search Expand** | `App + Editorial` | **Icon-to-field unroll:** Clicking or pressing `⌘K` smoothly unrolls the search icon horizontally into an input pill (`position: relative` / reserved slot so header neighbors never jump) |
+| **Tooltips** | `App + Editorial` | Initial hover delay; adjacent tooltips open **instantly** (`0ms` delay/animation) while one is already open |
+| **Nav / List Highlight Rows** | `App + Editorial` | Negative inline margin matching inline padding (`margin-inline: -10px; padding-inline: 10px`) so the highlight sticks out and text never shifts sideways |
+| **Dynamic Bounds Containers** | `App + Editorial` | Two-div `ResizeObserver` (`useMeasure`) wrapping outer container (`bounds.width > 0 ? bounds.width : "auto"`) so height/width changes glide smoothly |
+| **Scrollable Drawers / Dialogs** | `App + Editorial` | `overscroll-behavior: contain` + `--ease-drawer` (`200–350ms`) |
+| **Number Counters** | `App + Editorial` | Smooth count-up / digit transition paired with `font-variant-numeric: tabular-nums` so numbers never jitter horizontally |
+| **Icon Swaps / Morphs** | `App + Editorial` | Animate in-place inside one cell (`rotate ±45°`, `200–300ms` `--ease-out`, or `scale + <= 2px blur` spring) instead of an abrupt cut |
+| **Expanding Action Buttons** | `App + Editorial` | Reveal secondary label cleanly on both `hover` and `:focus-visible` so keyboard users get the full label |
+| **Multi-Step / Wizard Flows** | `App + Editorial` | `direction`-aware slide (`Forward` enters from right, `Back` enters from left) |
+| **Sortable Lists, Drag & Undo** | `App + Editorial` | Spatial FLIP / `layout` row reordering (`<= 200ms`; skip in `100+/day` dense tables), live sibling displacement during drag, and animated Undo returning items to their original slot |
+| **Magnetic CTAs *(2-layer lean)*** | `Editorial / Consumer only` | Outer button leans toward pointer (`max offset <= 10px`) and inner label leans slightly further (`~1.2–1.4×` shell offset, bounded inside padding) on desktop fine pointers only (`@media (hover: hover) and (pointer: fine)`) |
+| **Velocity Tilt *(Slider bubble)*** | `Editorial / Consumer only` | Floating dragged slider value bubble tilts smoothly proportional to drag speed (`useVelocity` + `useSpring` clamped `±12–15°`, `transform-origin: bottom center`) |
+| **Liquid Heart *(Micro-delight)*** | `Editorial / Consumer only` | Favorite/like heart fills with a brief sloshing liquid wave and settles cleanly (never use on utilitarian SaaS buttons) |
