@@ -31,7 +31,8 @@ Use only when the user explicitly approves a 3D hero centerpiece (e.g., interact
 
 - **Strict performance & size cap:** Target `60fps` (`24fps` hard floor) and keep total self-contained 3D page/bundle assets lean (`< 7–10 MB` max).
 - **Pause off-screen & reduced motion:** Pause the WebGL `requestAnimationFrame` loop via `IntersectionObserver` when scrolled past the hero, and render a crisp static fallback image/canvas when `prefers-reduced-motion: reduce` is active.
-- **Vetted external pattern references** *(for interactive WebGL builds)*:
-  - [`hover-particle-dissolve`](https://github.com/MengTo/Skills/tree/main/agent-skills/3d/hover-particle-dissolve) — Surface-sampled particles with spring return
+- **Vetted external pattern references & gated hero concepts** *(for interactive WebGL / depth builds)*:
+  - [`hover-particle-dissolve`](https://github.com/MengTo/Skills/tree/main/agent-skills/3d/hover-particle-dissolve) — Surface-sampled particles with spring return (covers cursor **Particle Portrait** point clouds and **Dither Burst** transitions)
   - [`interactive-topography`](https://github.com/MengTo/Skills/tree/main/agent-skills/3d/interactive-topography) — Pointer-elevated contour terrain
   - [`3d-feature-objects`](https://github.com/MengTo/Skills/tree/main/agent-skills/3d/3d-feature-objects) — Procedural Three.js hero objects
+  - **Exploded Product Layer View** *(Reel #11 `Dgq1SwyiTUR`)* — Isometric/3D hardware stack breaking apart into labeled callout layers (prefer interactive layer toggle or bounded transform offset without scroll-jacking)

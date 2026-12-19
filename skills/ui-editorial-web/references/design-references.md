@@ -39,6 +39,12 @@ Use these concrete patterns when offering distinct UI options to the user:
    - Compact icon selector grid driving a single focal morphing badge (`layoutId` / shared SVG path interpolation).
 6. **Highlight Stick-Out Navigation Rows** *(source: Charles Liu 17 Polish Tips)*
    - Give hover/active row pills negative inline margin equal to their inline padding (`mx-[-10px] px-[10px]`) so text aligns cleanly on one straight edge without jumping sideways.
+7. **Before / After Split Hero (`clip-path`)** *(source: Reel #11 `Dgq1SwyiTUR`)*
+   - Draggable 2D vertical divider (`clip-path: inset(...)` + keyboard arrow support) wiping cleanly between two contrasting hero states (avoid clipping headlines mid-word when static).
+8. **Cursor Spotlight / X-Ray Reveal** *(source: Reel #11 `Dgq1SwyiTUR`)*
+   - Desktop fine-pointer `clip-path: circle()` spotlight (`@media (hover: hover)`) revealing an alternate/underneath schematic layer over a hero visual, paired with click-to-toggle accessibility and static fallback.
+9. **Split-Flap Departure Headline** *(source: Reel #11 `Dgq1SwyiTUR`)*
+   - Kinetic airport-board character flip on a focal hero keyword that settles cleanly once reached (renders target word immediately under `prefers-reduced-motion`).
 
 ---
 

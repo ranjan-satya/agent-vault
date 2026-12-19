@@ -83,3 +83,8 @@ When ready, open **any** AI agent (Antigravity, Claude Code, OpenCode, Codex, Cu
 - **[2026-12-19] David Feldman (`theecommguy`) — *10 UX/UI Tips That Make Websites Easier to Use*** (`https://www.instagram.com/reel/DgWIRkYtR2T/`)
   - **Merged Hygiene Rules (Rule A):** Consistent primary CTA anchor across steps (`Step X of Y`), actionable error fix copy, scroll-position restoration on back navigation, disabled-button reason hints, explicit checkmark + border selected cards, and `55ch–70ch` prose measure in utilitarian → `ui-utilitarian-app/references/layout-density.md` + both `anti-slop-baseline.md` files.
   - **Skipped 5 Duplicates:** Labels above inputs, step progress tracking, destructive `Delete` separation, teaching empty states, and editorial `55ch–70ch` measure were already present.
+
+- **[2026-12-19] David Feldman (`theecommguy`) — *10 Niche Website Effects*** (`https://www.instagram.com/reel/Dgq1SwyiTUR/`)
+  - **Added 2D Signature Hero Anchors (`design-references.md` Section 2):** Before / After Split Hero (`clip-path`), Cursor Spotlight / X-Ray Reveal, and Split-Flap Departure Headline.
+  - **Added Gated 3D/Particle Options (`opt-in-3d-hero.md` Tier 2):** Exploded Product Layer View + Particle Portrait / Dither Burst variants on `hover-particle-dissolve` (loaded only after explicit 3D opt-in).
+  - **Skipped Gimmicks:** Liquid page-distortion ripples, magnetic repelling body/hero text, and gravity-falling H1 letters (degrade legibility/scannability).
