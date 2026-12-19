@@ -51,8 +51,9 @@ When a user pastes a YouTube/Reel/GitHub/tool link or asks to triage `INBOX.md`,
    - Every `references/flavor-*.md` must begin with YAML frontmatter: `status` (`active | experimental | archived`), `vibe`, and `libraries`. Archive weak/superseded flavors instead of deleting history.
 4. **Universal Component Defaults vs. Macro Flavors:**
    - Standard component-level micro-interactions (e.g., button press, popovers, nav highlight stick-out, toggles, tab switchers) belong in `skills/ui-editorial-web/references/motion-craft.md` (**Standard Component Interaction Defaults**) and apply automatically wherever that component is added to an interactive UI (respecting `prefers-reduced-motion` and zero-motion keyboard shortcuts). Macro hero/page aesthetics remain isolated in `flavor-*.md`.
-5. **Reference-Grounded Options (Persistent):**
+5. **Reference-Grounded Options & 2D-First / Opt-In 3D Gate (Persistent):**
    - Whenever proposing UI design options, layout concepts, or interaction choices to the user, **ALWAYS** consult `skills/ui-editorial-web/references/design-references.md` (alongside the domain's **Flavor Selection Matrix** and `curated-components.md`) and anchor options to stored references.
+   - Present **2D options first**. If 3D cursor tilt or WebGL depth would genuinely suit the concept, ask the user whether to opt into 3D before loading `skills/ui-editorial-web/references/opt-in-3d-hero.md`.
 
 ## 6. Maintenance, Video Intelligence & Linking
 

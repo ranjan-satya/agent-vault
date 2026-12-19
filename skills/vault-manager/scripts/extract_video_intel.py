@@ -266,6 +266,49 @@ def extract_scene_ocr(
     return entries
 
 
+def parse_timestamp_seconds(ts: str) -> float:
+    parts = [float(p) for p in ts.strip().split(":")]
+    if len(parts) == 1:
+        return parts[0]
+    if len(parts) == 2:
+        return parts[0] * 60 + parts[1]
+    if len(parts) == 3:
+        return parts[0] * 3600 + parts[1] * 60 + parts[2]
+    raise ValueError(f"Invalid timestamp: {ts}")
+
+
+def save_frames_at_timestamps(video_path: Path, timestamps: list[str], out_dir: Path) -> list[str]:
+    import cv2
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    cap = cv2.VideoCapture(str(video_path))
+    if not cap.isOpened():
+        raise RuntimeError(f"Failed to open video: {video_path}")
+
+    fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
+    total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+    saved: list[str] = []
+
+    try:
+        for raw_ts in timestamps:
+            sec = max(0.0, parse_timestamp_seconds(raw_ts))
+            tag = raw_ts.strip().replace(":", "-")
+            for suffix, offset in (("a", 0.0), ("b", 0.8)):
+                target_frame = int(round((sec + offset) * fps))
+                if total_frames > 0:
+                    target_frame = min(target_frame, total_frames - 1)
+                cap.set(cv2.CAP_PROP_POS_FRAMES, target_frame)
+                ok, frame = cap.read()
+                if ok and frame is not None:
+                    dest = out_dir / f"frame_{tag}_{suffix}.jpg"
+                    cv2.imwrite(str(dest), frame)
+                    saved.append(str(dest))
+    finally:
+        cap.release()
+
+    return saved
+
+
 def render_markdown_report(report: dict) -> str:
     meta = report["metadata"]
     tr = report["transcript"]
@@ -308,6 +351,11 @@ def render_markdown_report(report: dict) -> str:
     else:
         parts.append("_No on-screen overlay text extracted (either Tier 1 captions sufficed or no text frames met threshold)._")
 
+    if report.get("saved_frames"):
+        parts.extend(["", "## Saved Inspection Frames"])
+        for fp in report["saved_frames"]:
+            parts.append(f"- {fp}")
+
     return "\n".join(parts) + "\n"
 
 
@@ -324,14 +372,19 @@ def main() -> int:
     parser.add_argument("--max-frames", type=int, default=120, help="Max sampled frames (default: 120)")
     parser.add_argument("--scene-threshold", type=float, default=3.5, help="Mean pixel diff for scene change (default: 3.5)")
     parser.add_argument("--min-confidence", type=float, default=0.55, help="Min OCR confidence 0-1 (default: 0.55)")
+    parser.add_argument("--frames-at", default="", help="Comma-separated timestamps (e.g. 00:12,00:39) to dump 1s frame pairs")
+    parser.add_argument("--frames-dir", default=".", help="Directory for --frames-at output images")
     parser.add_argument("--json", action="store_true", help="Output structured JSON instead of Markdown")
     args = parser.parse_args()
+
+    frame_targets = [t.strip() for t in args.frames_at.split(",") if t.strip()]
 
     report: dict = {
         "source": args.source,
         "metadata": {},
         "transcript": {"tier": "none", "language": None, "text": "", "segments": []},
         "overlays": [],
+        "saved_frames": [],
     }
 
     if is_url(args.source):
@@ -347,7 +400,7 @@ def main() -> int:
             }
 
             has_usable_captions = bool(meta["caption_text"])
-            if has_usable_captions and not args.force_media:
+            if has_usable_captions and not args.force_media and not frame_targets:
                 report["transcript"] = {
                     "tier": "Tier 1 (Captions)",
                     "language": meta["caption_lang"],
@@ -356,7 +409,14 @@ def main() -> int:
                 }
             else:
                 media_path = download_lowres_media(args.source, tmp_dir)
-                if not args.skip_whisper:
+                if has_usable_captions and not args.force_media:
+                    report["transcript"] = {
+                        "tier": "Tier 1 (Captions)",
+                        "language": meta["caption_lang"],
+                        "text": meta["caption_text"],
+                        "segments": [],
+                    }
+                elif not args.skip_whisper:
                     lang, prob, segments = transcribe_audio_whisper(media_path, model_size=args.model)
                     report["transcript"] = {
                         "tier": f"Tier 2 (faster-whisper:{args.model}, p={prob})",
@@ -364,20 +424,17 @@ def main() -> int:
                         "text": "\n".join(s["text"] for s in segments),
                         "segments": segments,
                     }
-                elif has_usable_captions:
-                    report["transcript"] = {
-                        "tier": "Tier 1 (Captions)",
-                        "language": meta["caption_lang"],
-                        "text": meta["caption_text"],
-                        "segments": [],
-                    }
-                if not args.skip_ocr:
+                if not args.skip_ocr and not (has_usable_captions and not args.force_media):
                     report["overlays"] = extract_scene_ocr(
                         media_path,
                         interval_sec=args.interval,
                         max_frames=args.max_frames,
                         scene_threshold=args.scene_threshold,
                         min_confidence=args.min_confidence,
+                    )
+                if frame_targets:
+                    report["saved_frames"] = save_frames_at_timestamps(
+                        media_path, frame_targets, Path(args.frames_dir).expanduser().resolve()
                     )
     else:
         video_path = Path(args.source).expanduser().resolve()
@@ -406,6 +463,10 @@ def main() -> int:
                 max_frames=args.max_frames,
                 scene_threshold=args.scene_threshold,
                 min_confidence=args.min_confidence,
+            )
+        if frame_targets:
+            report["saved_frames"] = save_frames_at_timestamps(
+                video_path, frame_targets, Path(args.frames_dir).expanduser().resolve()
             )
 
     if args.json:

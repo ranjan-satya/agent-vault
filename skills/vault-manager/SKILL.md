@@ -20,6 +20,7 @@ Whenever the user pastes a YouTube/Reel/GitHub/tool link in chat or asks to tria
 1. **Extract & Honor Filtering Notes:** Read inline include/exclude notes first (e.g., *"only take the navbar animation, skip the 3D hero"* or *"just summarize"*). For videos lacking full transcripts/details (Hindi/English/mixed), run `extract_video_intel.py` via `.venv`:
    - Windows: `.\skills\vault-manager\scripts\.venv\Scripts\python.exe .\skills\vault-manager\scripts\extract_video_intel.py "<url_or_path>"`
    - Unix/WSL2/macOS: `./skills/vault-manager/scripts/.venv/bin/python ./skills/vault-manager/scripts/extract_video_intel.py "<url_or_path>"`
+   - **Visual Frame Verification:** Whenever transcript + OCR leave a demonstrated UI effect or motion ambiguous, dump 1–2s keyframe pairs at those timestamps (`--frames-at "MM:SS,..." --frames-dir <scratch>`) and inspect them visually before writing the Verdict (delete temp frames afterward).
 2. **Overlap & Taxonomy Fit Audit:** Check existing `skills/` and `mcp/registry.json` for overlap, and test whether the item fits cleanly inside an existing domain's `references/` or `mcp/registry.json`.
 3. **Web Due Diligence:** Search the web for community feedback, maintenance health, context-token overhead, and hidden paywalls/OS prerequisites.
 4. **Present the Honest Verdict:** Output a concise summary covering:

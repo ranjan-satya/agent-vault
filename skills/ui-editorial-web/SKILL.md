@@ -19,7 +19,7 @@ Craft restrained, high-craft editorial web experiences with intentional typograp
 - **Always Ground Options in Stored References:** Whenever presenting UI/layout/interaction options to the user, read [design-references.md](./references/design-references.md) and anchor every option to stored inspiration sites/patterns.
 - **Standard Component Motion Defaults:** Whenever building standard interactive components (buttons, popovers, tooltips, nav highlight rows, dynamic-bounds containers, toggles, tab switchers), apply their default interaction rules in [motion-craft.md](./references/motion-craft.md) automatically.
 - **Ban scroll-jacking:** Never override native scrollbar physics with step-snapping traps or locked scroll sections.
-- **Ban 3D & WebGL bloat:** No gratuitous Three.js scenes, particle backgrounds, or 3D scroll-linked gimmicks unless explicitly requested by the user.
+- **2D-First + Explicit 3D Gate:** Suggest clean **2D options first** (`design-references.md` + one `flavor-*.md`). Never inject 3D/WebGL unasked; when 3D perspective tilt or WebGL would genuinely elevate a hero, ask the user for opt-in confirmation before loading [opt-in-3d-hero.md](./references/opt-in-3d-hero.md).
 - **60fps & reduced-motion discipline:** Gate non-essential motion behind `prefers-reduced-motion: reduce`; animate only GPU-composited properties (`transform`, `opacity`, `clip-path`, SVG `stroke-dashoffset`).
 
 ## Flavor Selection Matrix (Pick At Most ONE)
@@ -44,6 +44,7 @@ Read technical references **ONLY** when the sub-task requires them:
 | Easing curves, spring physics, durations & perf cheatsheet | [motion-craft.md](./references/motion-craft.md) | Task includes UI micro-interactions, popovers, drawers, or transitions |
 | Smooth scroll, Motion integration, reveal curves | [lenis-motion.md](./references/lenis-motion.md) | Task uses Lenis, Motion/Framer Motion, or scroll reveals |
 | Interactive diagrams, animated paths, schematics | [interactive-svg.md](./references/interactive-svg.md) | Task includes interactive or animated SVG diagrams |
+| Opt-in CSS 3D cursor tilt or Three.js WebGL hero | [opt-in-3d-hero.md](./references/opt-in-3d-hero.md) | **ONLY after** proposing 2D options and user explicitly opts into 3D |
 | Reusable hero, bento, card, or nav snippets | [curated-components.md](./references/curated-components.md) | Task needs or saves a 21st.dev / Reel component snippet |
 
 ## Execution Workflow

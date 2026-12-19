@@ -50,3 +50,8 @@ When ready, open **any** AI agent (Antigravity, Claude Code, OpenCode, Codex, Cu
 
 - **[2026-12-19] Shiv (`@shiv.remastered`) — *13 Microinteractions (Part 1)*** (`https://www.instagram.com/reel/DgsEoveSQFd/`)
   - **Merged Component Defaults (Rule A / Universal Component Strategy):** Added Tab Switcher (`position + width` `layoutId`), Number Counter (`tabular-nums`), Icon Morph (`±45°` / `scale + blur`), Expanding Buttons (`hover + :focus-visible`), Directional Step Slides, Animated Sorting / Drag Displacement / Undo, and Editorial-only Magnetic CTAs (`<= 10px` desktop-only) → `skills/ui-editorial-web/references/motion-craft.md`.
+
+- **[2026-12-19] Charles Liu (`@charles.unemployed`) — *10 Underrated Tips to Unslop Your Website*** (`https://www.instagram.com/reel/Dg5ThLByVmU/`)
+  - **Merged Polish Rules (Rule A):** Strip redundant hairline borders (group with whitespace first) + subtle `2–4%` grain on sterile gradients → both `anti-slop-baseline.md` files + `agents/design-critic.md`.
+  - **2D-First + Opt-In 3D Gate:** Created `skills/ui-editorial-web/references/opt-in-3d-hero.md` (Tier 1 CSS `3–5°` cursor tilt visually verified in Reel frames + Tier 2 opt-in WebGL/Saltmere patterns) and wired the 2D-First / Opt-In 3D Gate into `AGENTS.md`, `CLAUDE.md`, and `ui-editorial-web/SKILL.md`.
+  - **Visual Frame Inspection:** Added `--frames-at` / `--frames-dir` 1s frame-pair extraction to `extract_video_intel.py` and `vault-manager/SKILL.md`.
