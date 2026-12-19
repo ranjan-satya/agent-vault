@@ -44,3 +44,6 @@ When ready, open **any** AI agent (Antigravity, Claude Code, OpenCode, Codex, Cu
   - **Component Interaction Defaults vs. Flavors:** Added universal **Standard Component Interaction Defaults** table (`motion-craft.md`) + `24fps+` floor & `isolation: isolate` group fades.
   - **Polish Rules Merged (Rule A):** Hue-tinted neutral grays, `slashed-zero` on codes, `100svh` static mobile heroes, eased scrims, 3-layer hue-tinted shadows, `hanging-punctuation`, `align-items: baseline`, `Delete` separation, sentence-case verb CTAs, and `>= 1.7×` hero CTA → both `anti-slop-baseline.md` files, `layout-density.md`, and `agents/design-critic.md`.
   - **Skipped:** Raw `LemonFace0309/charles-skills` 29-skill bundle (prevented duplicate triggers).
+
+- **[2026-12-19] Leo Hartman (`@leohartman.ai`) — *20 Signs a Design Is AI Slop*** (`https://www.instagram.com/reel/Dg8UxolI1A-/`)
+  - **Merged AI-Slop Tells (Rule A):** Added 15 new layout/chrome/copy tells (arrows on every button, interpuncts, eyebrow+pill stacking, forced single italic word, 3-icon-card rows, colored left borders, sourceless hero glows, `Instrument Serif` + `#F4F1EA` cliché pile-up, dithering, two-word fragment/buzzword copy) → `ui-editorial-web` & `ui-utilitarian-app` `references/anti-slop-baseline.md` + `agents/design-critic.md`.

@@ -21,9 +21,10 @@ Universal hygiene checklist for every `ui-editorial-web` project regardless of c
 - **Semantic token discipline:** Reference role tokens (`--color-text-secondary`), keep status hues `>= 15°` away from brand accent, and prefer `in oklab` / `in oklch` for multi-hue gradients.
 - **Progressive enhancement & landmarks:** Semantic `<header>`, `<main>`, `<nav>`, `<section>`, visible `:focus-visible` rings, and full readability with `prefers-reduced-motion: reduce`.
 
-## 4. Banned Editorial Slop (Must Be Zero)
+## 4. Banned Editorial Slop (Must Be Zero Pile-Up)
 - [ ] Zero scroll-jacking traps, forced section snapping, or locked scrollbars.
-- [ ] Zero gratuitous Three.js/WebGL particle fields or 3D scroll-linked gimmicks.
-- [ ] Zero generic purple/cyan neon mesh gradients behind every card.
-- [ ] Zero fake testimonial avatars, fake "Featured in" logo strips, or fabricated social proof.
-- [ ] Zero `scale(0)` entrances, `ease-in` UI reveals, `transition: all`, or animating layout properties (`width`, `height`, `top`, `left`, `margin`).
+- [ ] Zero gratuitous Three.js/WebGL particle fields, sourceless blurry hero glows, or 3D scroll-linked gimmicks.
+- [ ] Zero generic purple/cyan neon mesh gradients behind every card or unmotivated dithering overlays.
+- [ ] Zero fake testimonial avatars, fake "Featured in" logo strips, fabricated stats (`99.99%`, `12B+`), or pulsing fake-live status dots.
+- [ ] Zero AI template pile-ups: pills + eyebrows stacked above every headline, one forced italic word per headline, arrows (`→`) on every button, interpuncts (`·`) between words, wrapping everything in cards, 3-icon-cards-in-a-row clichés, colored left-border callouts, numbered `01/02/03` steps everywhere, `Instrument Serif` + `#F4F1EA` cream clichés, or copy clichés (*"One X. Every Y."*, `"quiet"`, `"real"`, `"discerning"`).
+- [ ] Zero `scale(0)` entrances, `ease-in` UI reveals, `transition: all`, repeated scroll fade-ins on every section, or animating layout properties (`width`, `height`, `top`, `left`, `margin`).

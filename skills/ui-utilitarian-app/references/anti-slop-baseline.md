@@ -21,8 +21,8 @@ Universal hygiene checklist for every `ui-utilitarian-app` project regardless of
 - [ ] **Hit areas & keyboard/focus:** Visible `:focus-visible` ring on every control; native `<button>`/`<a href>` over clickable `<div>`; `>= 24x24px` hit target (`40–44px` via pseudo-element where feasible); `@media (hover: hover)` for hover-only styles; `100svh` (static) / `100dvh` (keyboard-aware bottom chrome) instead of `100vh`.
 
 ## 4. Banned AI-Slop Tropes (Must Be Zero)
-- [ ] Zero gratuitous purple-to-cyan gradients or glowing neon borders.
+- [ ] Zero gratuitous purple-to-cyan gradients, sourceless blurry hero glows, or glowing neon borders.
 - [ ] Zero glassmorphism (`backdrop-blur`) cards floating over empty backgrounds.
-- [ ] Zero decorative sparkle icons, fake AI badges, or non-functional status dots.
-- [ ] Zero unrequested KPI stat-card grids above simple forms/tables, and zero fake SVG sparklines.
+- [ ] Zero decorative sparkle icons, fake AI badges, arrows (`→`) on every button, colored left-border callout clichés, or pulsing non-functional status dots.
+- [ ] Zero unrequested KPI stat-card grids (or fabricated `99.99%` metrics), 3-icon-cards-in-a-row rows, wrapping everything in cards, or fake SVG sparklines.
 - [ ] Zero entrance animations, floating hover lifts, `scale(0)` popups, or keyboard-shortcut animations.
