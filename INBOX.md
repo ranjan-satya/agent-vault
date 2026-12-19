@@ -79,3 +79,7 @@ When ready, open **any** AI agent (Antigravity, Claude Code, OpenCode, Codex, Cu
   - **Added 6 Free Galleries (`design-references.md` Section 1):** `landdding.com`, `recent.design`, `footer.design`, `60fps.design`, `iconly.design`, and `fontinlogo.com` (free brand font lookup only -> map to open-source Google Fonts / Fontshare).
   - **Added Guardrail (`pictures-first-workflow.md`):** Explicit reminder to use screenshot references for layout/rhythm only (never copy branding) and check commercial font licenses before shipping.
   - **Skipped Paid Resources:** Excluded `motionin.design` (paid prompt unlocks) and `backgrounds.supply` (paid pack) per zero-spend preference.
+
+- **[2026-12-19] David Feldman (`theecommguy`) — *10 UX/UI Tips That Make Websites Easier to Use*** (`https://www.instagram.com/reel/DgWIRkYtR2T/`)
+  - **Merged Hygiene Rules (Rule A):** Consistent primary CTA anchor across steps (`Step X of Y`), actionable error fix copy, scroll-position restoration on back navigation, disabled-button reason hints, explicit checkmark + border selected cards, and `55ch–70ch` prose measure in utilitarian → `ui-utilitarian-app/references/layout-density.md` + both `anti-slop-baseline.md` files.
+  - **Skipped 5 Duplicates:** Labels above inputs, step progress tracking, destructive `Delete` separation, teaching empty states, and editorial `55ch–70ch` measure were already present.
