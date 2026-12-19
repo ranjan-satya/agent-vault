@@ -61,3 +61,7 @@ When ready, open **any** AI agent (Antigravity, Claude Code, OpenCode, Codex, Cu
   - **Upgraded & Added Editorial-Only Defaults (`Scope: Editorial / Consumer only`):** Upgraded **Magnetic CTAs** (2-layer label differential) and added **Velocity tilt** (drag-speed slider bubble) + **Liquid heart** (sloshing fill) → `skills/ui-editorial-web/references/motion-craft.md`.
   - **Cross-Domain App Wiring:** Linked `App + Editorial` defaults from `skills/ui-utilitarian-app/SKILL.md`, synced `AGENTS.md`, `CLAUDE.md`, and `agents/design-critic.md` so functional tactile defaults apply automatically in both app and editorial builds.
   - **Skipped Duplicate:** Origin-aware menu (`transform-origin` + `scale(0.95)`) already present in `motion-craft.md` (retained as **Popovers / Origin-Aware Menus**).
+
+- **[2026-12-19] Charles Liu (`@charles.unemployed`) — *10 Niche Animation Hacks (In under 50 seconds)*** (`https://www.instagram.com/reel/Df2jIVJxcTM/`)
+  - **Added 4 Net-New Defaults (`motion-craft.md` Section 6):** **Error Input Shake** (`translateX` `360ms`), **CSS Accordions `interpolate-size: allow-keywords`**, and **Instant Theme Switch** (`.theme-switching * { transition: none !important }`) as `App + Editorial`; **Carousel / Drag Rubber-Banding** (`over / (over + 150)`) as `Editorial / Consumer only`.
+  - **Skipped 6 Duplicates:** Scale from `0.97` (`0.95`), press `scale(0.97)`, directional stepper slides, `transform` over `left`/`top`, tooltip instant adjacent hover, and velocity springs were already present in `motion-craft.md`.
