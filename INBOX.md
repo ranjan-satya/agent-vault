@@ -70,3 +70,7 @@ When ready, open **any** AI agent (Antigravity, Claude Code, OpenCode, Codex, Cu
   - **Added & Upgraded (`App + Editorial` in `motion-craft.md` Section 6):** Connected step progress track, live input requirement validation, swipe-to-action list reveal, selection-bounds floating toolbar, multi-selection drag card stack, last-item-to-empty-state collapse/rise handoff (`200ms -> 220ms`), plus optional toggle-origin `startViewTransition` circular theme reveal alongside instant fallback.
   - **Added (`Editorial / Consumer only`):** Subtle `360ms` particle completion burst (excluded from routine SaaS checkboxes) and broadened overdrag rubber-banding note to bounded custom lists.
   - **Skipped Duplicates:** Skeleton handoff and Hold-to-confirm (`600ms–1.2s`) were already present from Reel #5.
+
+- **[2026-12-19] David Feldman (`theecommguy`) — *10 Design Tips for Better UI/UX*** (`https://www.instagram.com/reel/DgJO_e6tVkF/`)
+  - **Added Partial Rules (`motion-craft.md` Sections 2 & 5):** Asymmetric exits (`~30%` shorter than entrances) across `App + Editorial`, plus strictly guarded `Editorial / Consumer only` expressiveness (capped `30–50ms` list stagger, subtle anticipation wind-up, `30–60ms` follow-through settle, and curved X/Y arc paths for add-to-cart/fly-to-target).
+  - **Skipped 6 Duplicates:** `150–250ms` dropdowns, `scale(0.95)` popovers, toggle squash & stretch, `--ease-in-out` moves, zero bounce on everyday dialogs, and banned utilitarian list staggers were already covered.

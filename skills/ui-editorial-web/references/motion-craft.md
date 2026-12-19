@@ -20,6 +20,7 @@ Never use built-in weak CSS easings, and **never use `ease-in` for UI entrances*
 - **Button press feedback:** `100–160ms` (`transform: scale(0.97)` on `:active`).
 - **Tooltips & small popovers:** `125–200ms` (skip delay & animation on adjacent tooltips once one is open).
 - **Dropdowns & selects:** `150–250ms` (`<= 300ms` hard cap for standard UI controls).
+- **Asymmetric exits:** Keep UI exits `~30%` shorter than entrances (e.g., `120–160ms` exit vs. `180–250ms` enter) — nobody wants to watch chrome leave.
 
 ## 3. Component & Spring Physics
 - **Never animate from `scale(0)`:** Start entrances at `transform: scale(0.95); opacity: 0`.
@@ -34,9 +35,10 @@ Never use built-in weak CSS easings, and **never use `ease-in` for UI entrances*
 - Drive high-frequency pointer/scroll updates via `useSpring` or `ref.current.style`, never React `useState` per frame.
 - **Zero interaction CLS:** Reserve space for dynamic labels (`Save` -> `Saving…`), validation errors, and async banners so interactive buttons never shift before a click.
 
-## 5. Editorial Choreography & Single Signature Moment
+## 5. Editorial Choreography & Single Signature Moment *(Editorial / Consumer only)*
 - **One hero moment per page:** Give the page **one** memorable entrance/interaction; keep subsequent section lines, borders, and reveals quiet.
 - **Word-by-word reveal cadence:** When revealing hero headlines word by word (`opacity: 0 -> 1`, `translateY(10px -> 0)` + optional subtle `<= 8px` blur), use `40–90ms` stagger per word (`~500ms` `ease-out`, zero bounce) and render flat/instant when `prefers-reduced-motion: reduce` is active.
+- **Guarded showcase expressiveness:** Only on rare/consumer moments (never in utilitarian apps or dense tables), use **`30–50ms` list-row staggers** (capped to first `4–5` visible rows, zero scroll-fade repetition), **subtle anticipation wind-up** before hero/send launches, **follow-through** where card details settle `30–60ms` behind the outer container, and **curved arc trajectories** (separate X/Y easings) for diagonal fly-to-target/cart animations.
 
 ## 6. Standard Component Interaction Defaults (Always Apply)
 
