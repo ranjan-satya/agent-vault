@@ -27,8 +27,9 @@ Never use built-in weak CSS easings, and **never use `ease-in` for UI entrances*
 - **Interruptible gestures:** Use springs (`{ type: "spring", duration: 0.5, bounce: 0.2 }` — keep bounce `0.1–0.3` max) for draggable/interruptible UI so reversing mid-flight preserves velocity.
 - **Scroll containment:** Apply `overscroll-behavior: contain` on scrollable drawers, menus, and dialogs.
 
-## 4. Performance & Zero-Jank Rules
-- Animate only `transform`, `opacity`, `clip-path`, or SVG `stroke-dashoffset`. Never write `transition: all`—list exact properties.
+## 4. Performance, Group Fades & Zero-Jank Rules
+- **24fps minimum floor (`60fps` target):** Never ship choppy `< 24fps` step/frame motion. Animate only `transform`, `opacity`, `clip-path`, or SVG `stroke-dashoffset`. Never write `transition: all`—list exact properties.
+- **Fade overlaps as ONE group:** When fading overlapping elements (avatar stacks, layered badges), wrap them with `isolation: isolate` and animate `opacity` on the parent—never per-child opacity, which exposes internal overlaps.
 - Keep animated `blur()` under `20px`.
 - Drive high-frequency pointer/scroll updates via `useSpring` or `ref.current.style`, never React `useState` per frame.
 - **Zero interaction CLS:** Reserve space for dynamic labels (`Save` -> `Saving…`), validation errors, and async banners so interactive buttons never shift before a click.
@@ -36,3 +37,17 @@ Never use built-in weak CSS easings, and **never use `ease-in` for UI entrances*
 ## 5. Editorial Choreography & Single Signature Moment
 - **One hero moment per page:** Give the page **one** memorable entrance/interaction; keep subsequent section lines, borders, and reveals quiet.
 - **Word-by-word reveal cadence:** When revealing hero headlines word by word (`opacity: 0 -> 1`, `translateY(10px -> 0)` + optional subtle `<= 8px` blur), use `40–90ms` stagger per word (`~500ms` `ease-out`, zero bounce) and render flat/instant when `prefers-reduced-motion: reduce` is active.
+
+## 6. Standard Component Interaction Defaults (Always Apply)
+
+Unlike macro hero/page aesthetics (which belong to **isolated flavors**), component-level micro-interactions below apply **by default whenever that component is added** to an interactive UI (respecting `prefers-reduced-motion` and skipping animation on 100+/day utilitarian keyboard shortcuts):
+
+| Component | Mandatory Interaction Default |
+| :--- | :--- |
+| **Buttons / Pressables** | `transform: scale(0.97)` on `:active` (`100–160ms` `--ease-out`), `whitespace-nowrap` single-line label |
+| **Popovers / Menus** | Origin-aware (`transform-origin: var(--transform-origin)`), enter from `scale(0.95); opacity: 0` (`150–250ms` `--ease-out`); modals stay `transform-origin: center` |
+| **Tooltips** | Initial hover delay; adjacent tooltips open **instantly** (`0ms` delay/animation) while one is already open |
+| **Nav / List Highlight Rows** | Negative inline margin matching inline padding (`margin-inline: -10px; padding-inline: 10px`) so the highlight sticks out and text never shifts sideways |
+| **Dynamic Bounds Containers** | Two-div `ResizeObserver` (`useMeasure`) wrapping outer container (`bounds.width > 0 ? bounds.width : "auto"`) so height/width changes glide smoothly |
+| **Scrollable Drawers / Dialogs** | `overscroll-behavior: contain` + `--ease-drawer` (`200–350ms`) |
+| **Toggles / Tab Switchers** | *(Add dedicated spring/stretch-and-squash or `layoutId` pill defaults here as curated from upcoming Reels)* |

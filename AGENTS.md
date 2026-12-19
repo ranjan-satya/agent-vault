@@ -49,6 +49,10 @@ When a user pastes a YouTube/Reel/GitHub/tool link or asks to triage `INBOX.md`,
    - Never blend multiple flavors into generic output. Only load multiple flavors when the user explicitly requests multiple distinct design options (1-to-1 mapping: Option A = Flavor X, Option B = Flavor Y).
 3. **Flavor Lifecycle Metadata (Rule C):**
    - Every `references/flavor-*.md` must begin with YAML frontmatter: `status` (`active | experimental | archived`), `vibe`, and `libraries`. Archive weak/superseded flavors instead of deleting history.
+4. **Universal Component Defaults vs. Macro Flavors:**
+   - Standard component-level micro-interactions (e.g., button press, popovers, nav highlight stick-out, toggles, tab switchers) belong in `skills/ui-editorial-web/references/motion-craft.md` (**Standard Component Interaction Defaults**) and apply automatically wherever that component is added to an interactive UI (respecting `prefers-reduced-motion` and zero-motion keyboard shortcuts). Macro hero/page aesthetics remain isolated in `flavor-*.md`.
+5. **Reference-Grounded Options (Persistent):**
+   - Whenever proposing UI design options, layout concepts, or interaction choices to the user, **ALWAYS** consult `skills/ui-editorial-web/references/design-references.md` (alongside the domain's **Flavor Selection Matrix** and `curated-components.md`) and anchor options to stored references.
 
 ## 6. Maintenance, Video Intelligence & Linking
 

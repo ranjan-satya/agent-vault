@@ -31,8 +31,8 @@ Whenever the user pastes a YouTube/Reel/GitHub/tool link in chat or asks to tria
 
 ### Phase 2 — Guided Installation (Only After User Approves)
 1. **Domain Taxonomy Lock:** Never create a new directory under `skills/` automatically. Prefer existing `skills/<domain>/references/` or `mcp/registry.json` (`mcp-ops`). Only create a new top-level domain if no existing domain fits without diluting its `USE WHEN / DO NOT USE WHEN` boundaries AND the user explicitly approves the new folder name—then immediately update neighboring domains' `DO NOT USE WHEN` clauses for mutual exclusivity.
-2. **Apply Rules A, B, and C:**
-   - **Rule A (Hygiene vs. Aesthetic):** General UI/UX hygiene merges into `<domain>/references/anti-slop-baseline.md` (no duplicate audit files). Distinct visual/layout aesthetics become `references/flavor-<slug>.md` and register in that domain's **Flavor Selection Matrix**.
+2. **Apply Rules A, B, C & Reference Routing:**
+   - **Rule A (Hygiene vs. Aesthetic):** General UI/UX hygiene merges into `<domain>/references/anti-slop-baseline.md` (no duplicate audit files). Universal component micro-interactions (e.g., toggle stretch-and-squash, tab-switcher pill slide) merge into `skills/ui-editorial-web/references/motion-craft.md` (**Standard Component Interaction Defaults**). External inspiration sites & named interactive patterns go into `skills/ui-editorial-web/references/design-references.md`. Macro hero/page aesthetics become `references/flavor-<slug>.md` and register in the domain's **Flavor Selection Matrix**.
    - **Rule B (One-Flavor Isolation):** UI domains load at most ONE `flavor-*.md` per task unless 1-to-1 options are requested.
    - **Rule C (Lifecycle Frontmatter):** Every `flavor-*.md` begins with `status: active | experimental | archived`, `vibe`, and `libraries`.
    - **MCP Servers:** Add approved MCPs to `mcp/registry.json` using `${ENV_VAR}` placeholders, defaulting heavy/specialized servers (Blender, Premiere Pro, Playwright) to `"enabledByDefault": false`.
@@ -46,5 +46,7 @@ Whenever the user pastes a YouTube/Reel/GitHub/tool link in chat or asks to tria
 | :--- | :--- | :--- |
 | Triage raw links, notes, or Reel media | `INBOX.md` + `inbox-media/` | User asks to triage/process inbox |
 | Extract captions, Hindi/English speech & OCR | `scripts/extract_video_intel.py` | Video lacks transcript or technical details/URLs |
-| Store a curated 21st.dev / Reel snippet | `skills/ui-editorial-web/references/curated-components.md` | Approved editorial web snippet |
+| Store inspiration sites or named patterns | `skills/ui-editorial-web/references/design-references.md` | Approved website or interaction reference |
+| Store universal component motion defaults | `skills/ui-editorial-web/references/motion-craft.md` | Approved general component animation (toggles, tabs, etc.) |
+| Store a curated 21st.dev / Reel code snippet | `skills/ui-editorial-web/references/curated-components.md` | Approved editorial web snippet |
 | Sync MCP registry or toggle servers | `mcp/registry.json` + `scripts/` | Installing/toggling an approved MCP |

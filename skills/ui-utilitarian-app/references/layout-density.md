@@ -16,5 +16,5 @@ Design rules for fast, scannable, high-density web and desktop applications.
 ## 3. Forms & Settings
 - **Single-column default:** Keep forms single-column (`max-width: 560px`) unless pairing inherently coupled fields (e.g., `City` + `Postal Code`, `Min` + `Max`).
 - **Labels above inputs:** Always place visible labels above inputs (never rely on placeholder-only labels). Pair helper text and inline validation errors directly beneath the field.
-- **Instant feedback:** Disable submit only during active requests (with inline spinner inside the button at fixed width); support `Cmd/Ctrl+Enter` for primary submission and `Esc` to dismiss modals/popovers.
-- **Explicit edge states:** Every view must define Loading (skeleton matching exact row height), Empty (clear next action), and Error (actionable retry) states.
+- **Destructive separation:** Put `Delete`/`Revoke` at the opposite end of footers (`margin-inline-end: auto`) away from `Cancel` and `Save`.
+- **Instant feedback & 3-part empty states:** Disable submit only during active requests (with inline spinner inside the button at fixed width); support `Cmd/Ctrl+Enter` for primary submission and `Esc` to dismiss modals/popovers. Every empty state shows what is empty, one line explaining why, and one context-specific next-action CTA button.

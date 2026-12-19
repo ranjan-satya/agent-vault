@@ -38,3 +38,9 @@ When ready, open **any** AI agent (Antigravity, Claude Code, OpenCode, Codex, Cu
   - **`gradient-border-flashlight` (Added Snippet):** Pointer-driven `1px` `mask-composite` rim glow across card gutters → `skills/ui-editorial-web/references/curated-components.md`.
   - **`workflow-score-to-target` & word-reveal cadence (Merged partial):** Blind `/10` rubric scoring + `40–90ms` word-by-word reveal / single hero moment → `agents/design-critic.md` + `skills/ui-editorial-web/references/motion-craft.md`.
   - **Skipped:** `MengTo/Skills` 301-skill raw dump, Three.js 3D shader skills (`ui-editorial-web` bans WebGL bloat), `browser-video-recording`, and paid Mobbin/Higgsfield MCPs.
+
+- **[2026-12-19] Charles Liu (`@charles.unemployed`) — *17 Design Polish Tips* + `userinterface.wiki` & `interfacecraft.dev`** (`https://www.instagram.com/reel/Dg2mDu4Rx75/`)
+  - **Stored Inspiration & Pattern Catalog (Option A):** `userinterface.wiki` (free/open, 37 demos), `interfacecraft.dev` (paid/waitlist Jan 2027), plus named interaction patterns (`ResizeObserver` bounds, blur-to-sharp `[0.19, 1, 0.22, 1]`, fanned card deck, highlight stick-out rows) → `skills/ui-editorial-web/references/design-references.md` (and wired persistent option-grounding rules into `AGENTS.md`, `CLAUDE.md`, and UI `SKILL.md`s).
+  - **Component Interaction Defaults vs. Flavors:** Added universal **Standard Component Interaction Defaults** table (`motion-craft.md`) + `24fps+` floor & `isolation: isolate` group fades.
+  - **Polish Rules Merged (Rule A):** Hue-tinted neutral grays, `slashed-zero` on codes, `100svh` static mobile heroes, eased scrims, 3-layer hue-tinted shadows, `hanging-punctuation`, `align-items: baseline`, `Delete` separation, sentence-case verb CTAs, and `>= 1.7×` hero CTA → both `anti-slop-baseline.md` files, `layout-density.md`, and `agents/design-critic.md`.
+  - **Skipped:** Raw `LemonFace0309/charles-skills` 29-skill bundle (prevented duplicate triggers).

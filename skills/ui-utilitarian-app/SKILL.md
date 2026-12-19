@@ -37,6 +37,7 @@ Read technical references **ONLY** when the sub-task requires them:
 | :--- | :--- | :--- |
 | Baseline hygiene, contrast, spacing & banned tropes | [anti-slop-baseline.md](./references/anti-slop-baseline.md) | **Always** load for any utilitarian app task |
 | Tables, forms, settings, panes, density, shortcuts | [layout-density.md](./references/layout-density.md) | Structuring dense layouts, multi-pane views, tables, or forms |
+| Stored inspiration sites & interaction pattern index | [design-references.md](../ui-editorial-web/references/design-references.md) | **Always** load when offering distinct UI/layout options to the user |
 
 ## Execution Workflow
 

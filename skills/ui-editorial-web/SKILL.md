@@ -16,6 +16,8 @@ Craft restrained, high-craft editorial web experiences with intentional typograp
 ## Non-Negotiable Constraints
 
 - **One-Flavor Isolation Rule:** Load **at most ONE** `flavor-*.md` file per task alongside [anti-slop-baseline.md](./references/anti-slop-baseline.md). **Never** blend multiple flavors together unless the user explicitly asks for multiple design options—in which case generate distinct variants mapped 1-to-1 to separate flavors (e.g., Option A = `flavor-editorial-journal`, Option B = `flavor-bento-saas`).
+- **Always Ground Options in Stored References:** Whenever presenting UI/layout/interaction options to the user, read [design-references.md](./references/design-references.md) and anchor every option to stored inspiration sites/patterns.
+- **Standard Component Motion Defaults:** Whenever building standard interactive components (buttons, popovers, tooltips, nav highlight rows, dynamic-bounds containers, toggles, tab switchers), apply their default interaction rules in [motion-craft.md](./references/motion-craft.md) automatically.
 - **Ban scroll-jacking:** Never override native scrollbar physics with step-snapping traps or locked scroll sections.
 - **Ban 3D & WebGL bloat:** No gratuitous Three.js scenes, particle backgrounds, or 3D scroll-linked gimmicks unless explicitly requested by the user.
 - **60fps & reduced-motion discipline:** Gate non-essential motion behind `prefers-reduced-motion: reduce`; animate only GPU-composited properties (`transform`, `opacity`, `clip-path`, SVG `stroke-dashoffset`).
@@ -37,6 +39,7 @@ Read technical references **ONLY** when the sub-task requires them:
 | Sub-Task | Reference File | Load Condition |
 | :--- | :--- | :--- |
 | Baseline hygiene, contrast, CLS & typography floor | [anti-slop-baseline.md](./references/anti-slop-baseline.md) | **Always** load for any editorial web task |
+| Stored inspiration sites & named interaction patterns | [design-references.md](./references/design-references.md) | **Always** load when proposing design options or choosing visual/interaction patterns |
 | Visual concepts first, `design.md` spec lock & layered polish | [pictures-first-workflow.md](./references/pictures-first-workflow.md) | Starting a visually high-stakes landing page from scratch |
 | Easing curves, spring physics, durations & perf cheatsheet | [motion-craft.md](./references/motion-craft.md) | Task includes UI micro-interactions, popovers, drawers, or transitions |
 | Smooth scroll, Motion integration, reveal curves | [lenis-motion.md](./references/lenis-motion.md) | Task uses Lenis, Motion/Framer Motion, or scroll reveals |

@@ -8,12 +8,16 @@
 from __future__ import annotations
 
 import argparse
+import io
 import json
+import os
 import re
 import sys
 import tempfile
 from difflib import SequenceMatcher
 from pathlib import Path
+
+os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
 
 
 def is_url(value: str) -> bool:
@@ -141,12 +145,37 @@ def download_lowres_media(url: str, tmp_dir: Path) -> Path:
     return files[0]
 
 
+def decode_audio_16k(video_path: Path):
+    import av
+    import numpy as np
+
+    resampler = av.audio.resampler.AudioResampler(format="s16", layout="mono", rate=16000)
+    raw = io.BytesIO()
+    with av.open(str(video_path), mode="r") as container:
+        if not container.streams.audio:
+            return np.zeros(0, dtype=np.float32)
+        for frame in container.decode(audio=0):
+            frame.pts = None
+            for resampled in resampler.resample(frame):
+                raw.write(resampled.to_ndarray().tobytes())
+        for resampled in resampler.resample(None):
+            raw.write(resampled.to_ndarray().tobytes())
+
+    if raw.tell() == 0:
+        return np.zeros(0, dtype=np.float32)
+    return np.frombuffer(raw.getbuffer(), dtype=np.int16).astype(np.float32) / 32768.0
+
+
 def transcribe_audio_whisper(video_path: Path, model_size: str = "small") -> tuple[str, float, list[dict]]:
     from faster_whisper import WhisperModel
 
+    audio = decode_audio_16k(video_path)
+    if audio.size == 0:
+        return "none", 0.0, []
+
     model = WhisperModel(model_size, device="cpu", compute_type="int8")
     segments_iter, info = model.transcribe(
-        str(video_path),
+        audio,
         beam_size=5,
         vad_filter=True,
     )

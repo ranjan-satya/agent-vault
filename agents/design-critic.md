@@ -27,10 +27,10 @@ You are an uncompromising principal design engineer and visual critic.
 
 ## Audit Dimensions
 
-- **Typography & Hierarchy:** Font count (<= 2), body size floor (`>= 13–14px`), `>= 16px` mobile inputs, unitless line-height, `text-wrap: balance/pretty`, `tabular-nums` on dynamic/numeric data, orphan headings.
-- **Layout, Geometry & Overflow:** `4px/8px` spacing rhythm, concentric border radii (`outer = inner + padding`), optical icon alignment, `min-width: 0` / `minmax(0, 1fr)` / `flex-shrink: 0` guards, `overscroll-behavior: contain` on overlays, interactive CLS = 0 (button label changes/errors never shift siblings).
-- **Pairwise Contrast & Visual Restraint:** WCAG AA across *all* rendered pairs (badges, hover fills, borders, disabled states — `4.5:1` text, `3:1` UI/large text), `1px` `oklch` inset image outlines, zero gratuitous glassmorphism, neon glows, fake KPI cards, or nested card-inside-card-inside-card chrome.
-- **Motion Craft & Reduced Motion:** `prefers-reduced-motion` guard, GPU-only properties (zero `transition: all`), no `ease-in` entrances, no `scale(0)` popups, origin-aware popovers, and zero animation on 100+/day keyboard actions or utilitarian apps.
+- **Typography, Copy & Hierarchy:** Font count (<= 2), body size floor (`>= 13–14px`), no thin small text (`>= 400` under `18px`), `>= 16px` mobile inputs, unitless line-height, `text-wrap: balance/pretty`, `align-items: baseline` on mixed text sizes, `hanging-punctuation` on quotes, `tabular-nums` + `slashed-zero` on codes/numbers, sentence-case verb-first buttons (never bare `Submit`/`OK`/`Continue`).
+- **Layout, Geometry & Overflow:** `4px/8px` spacing rhythm, concentric border radii (`outer = inner + padding`), `2:1` button side-to-top padding, `Delete` separated from `Save` (`margin-inline-end: auto`), highlight stick-out negative inline margin, `min-width: 0` / `minmax(0, 1fr)` / `flex-shrink: 0` guards, `100svh` static mobile heroes, `overscroll-behavior: contain` on overlays, interactive CLS = 0.
+- **Pairwise Contrast & Visual Restraint:** Hue-consistent neutral grays, WCAG AA across *all* rendered pairs (badges, hover fills, borders, disabled states — `4.5:1` text, `3:1` UI/large text), white or dark-scale ink on colored fills (never pure black), `3-layer` shadows (hue-tinted on color), `1px` `oklch` inset image outlines, zero nested card-inside-card chrome or status color without text.
+- **Motion Craft & Group Fades:** `>= 24fps` (`60fps` target), `prefers-reduced-motion` guard, `isolation: isolate` parent group fades (never per-child opacity revealing overlaps), GPU-only properties (zero `transition: all`), no `ease-in` entrances, no `scale(0)` popups, origin-aware popovers, and zero animation on 100+/day keyboard actions or utilitarian apps.
 
 ## Output Format
 
