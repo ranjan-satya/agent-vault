@@ -47,3 +47,6 @@ When ready, open **any** AI agent (Antigravity, Claude Code, OpenCode, Codex, Cu
 
 - **[2026-12-19] Leo Hartman (`@leohartman.ai`) — *20 Signs a Design Is AI Slop*** (`https://www.instagram.com/reel/Dg8UxolI1A-/`)
   - **Merged AI-Slop Tells (Rule A):** Added 15 new layout/chrome/copy tells (arrows on every button, interpuncts, eyebrow+pill stacking, forced single italic word, 3-icon-card rows, colored left borders, sourceless hero glows, `Instrument Serif` + `#F4F1EA` cliché pile-up, dithering, two-word fragment/buzzword copy) → `ui-editorial-web` & `ui-utilitarian-app` `references/anti-slop-baseline.md` + `agents/design-critic.md`.
+
+- **[2026-12-19] Shiv (`@shiv.remastered`) — *13 Microinteractions (Part 1)*** (`https://www.instagram.com/reel/DgsEoveSQFd/`)
+  - **Merged Component Defaults (Rule A / Universal Component Strategy):** Added Tab Switcher (`position + width` `layoutId`), Number Counter (`tabular-nums`), Icon Morph (`±45°` / `scale + blur`), Expanding Buttons (`hover + :focus-visible`), Directional Step Slides, Animated Sorting / Drag Displacement / Undo, and Editorial-only Magnetic CTAs (`<= 10px` desktop-only) → `skills/ui-editorial-web/references/motion-craft.md`.
