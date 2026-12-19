@@ -12,7 +12,7 @@ Universal hygiene checklist for every `ui-utilitarian-app` project regardless of
 ## 2. Spacing, Geometry & Overflow Checks
 - [ ] **Consistent 4px/8px rhythm & concentric radii:** Uniform gaps; nested surfaces (`<= 24px` padding) follow `outerRadius = innerRadius + padding + borderWidth`.
 - [ ] **Button sizing, baseline & destructive separation:** Button height `~ 2 × 1.4 × font-size` with `2:1` side-to-top padding (`-2px` on icon side); `Delete` separated from `Save`/`Cancel` at the opposite footer end (`margin-inline-end: auto`).
-- [ ] **Flex/Grid overflow, group fades & sticky scroll safety:** `min-width: 0` on text flex children, `minmax(0, 1fr)` on grid tracks, `flex-shrink: 0` on icons/avatars, `isolation: isolate` on stacked elements faded as one group, negative inline margin on row highlights so text stays aligned, `scroll-padding-block-start` on sticky-header containers, `overscroll-behavior: contain` on scrollable dialogs/menus.
+- [ ] **Consistent icons, overflow & sticky scroll safety:** Stick to **one icon family & stroke weight** across the app (optically aligned with `flex-shrink: 0`), plus `min-width: 0` on text flex children, `minmax(0, 1fr)` on grid tracks, `isolation: isolate` on stacked elements faded as one group, negative inline margin on row highlights so text stays aligned, `scroll-padding-block-start` on sticky-header containers, `overscroll-behavior: contain` on scrollable dialogs/menus.
 - [ ] **No orphan headers, border restraint & zero interaction CLS:** Group with whitespace before adding `1px` borders around every card/group; section titles sit closer to their content (`8–12px`) than the prior section (`24–32px`); dynamic labels (`Save` -> `Saving…`) and validation errors never shift adjacent buttons.
 
 ## 3. Pairwise Contrast, Color & Accessibility Checks
@@ -23,6 +23,6 @@ Universal hygiene checklist for every `ui-utilitarian-app` project regardless of
 ## 4. Banned AI-Slop Tropes (Must Be Zero)
 - [ ] Zero gratuitous purple-to-cyan gradients, sourceless blurry hero glows, or glowing neon borders.
 - [ ] Zero glassmorphism (`backdrop-blur`) cards floating over empty backgrounds.
-- [ ] Zero decorative sparkle icons, fake AI badges, arrows (`→`) on every button, colored left-border callout clichés, or pulsing non-functional status dots.
+- [ ] Zero decorative sparkle icons, fake AI badges, redundant filler labels/badges above obvious sections, arrows (`→`) on every button, colored left-border callout clichés, or pulsing non-functional status dots.
 - [ ] Zero unrequested KPI stat-card grids (or fabricated `99.99%` metrics), 3-icon-cards-in-a-row rows, wrapping everything in cards, or fake SVG sparklines.
 - [ ] Zero entrance animations, floating hover lifts, `scale(0)` popups, or keyboard-shortcut animations.

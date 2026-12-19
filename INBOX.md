@@ -88,3 +88,7 @@ When ready, open **any** AI agent (Antigravity, Claude Code, OpenCode, Codex, Cu
   - **Added 2D Signature Hero Anchors (`design-references.md` Section 2):** Before / After Split Hero (`clip-path`), Cursor Spotlight / X-Ray Reveal, and Split-Flap Departure Headline.
   - **Added Gated 3D/Particle Options (`opt-in-3d-hero.md` Tier 2):** Exploded Product Layer View + Particle Portrait / Dither Burst variants on `hover-particle-dissolve` (loaded only after explicit 3D opt-in).
   - **Skipped Gimmicks:** Liquid page-distortion ripples, magnetic repelling body/hero text, and gravity-falling H1 letters (degrade legibility/scannability).
+
+- **[2026-12-19] Charles Liu (`@charles.unemployed`) — *20 Tips to Unslop AI Designs*** (`https://www.instagram.com/share/GADgkoOuC`)
+  - **Merged 4 Rule A Refinements:** Single icon family & consistent stroke weight + optical centering (`align by eye`), monospace restricted to IDs/code/metrics in editorial, drop redundant filler labels, and anchor SaaS heroes in specific outcomes/real UI over abstract slogans → both `anti-slop-baseline.md` files + `agents/design-critic.md`.
+  - **Skipped 16 Duplicates:** Filler badges, random italic headline words, spacing before borders, concentric radii, WCAG contrast, `text-wrap`, `tabular-nums`, loading states, single CTA emphasis, and tactile motion were already enforced.
