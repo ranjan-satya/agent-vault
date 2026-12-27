@@ -26,3 +26,6 @@ inbox-media/*.mp4
 inbox-media/*.mov
 inbox-media/*.mkv
 inbox-media/*.webm
+
+# Machine-local vendor skills managed by external installers
+skills/cua-driver/
